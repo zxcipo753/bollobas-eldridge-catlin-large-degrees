@@ -10,7 +10,7 @@ authors:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/zxcipo753/bollobas-eldridge-catlin-large-degrees"
@@ -18,6 +18,7 @@ keywords:
   - graph packing
   - Bollobás–Eldridge–Catlin conjecture
   - extremal graph theory
+  - Lean 4
 preferred-citation:
   type: unpublished
   title: "The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders"

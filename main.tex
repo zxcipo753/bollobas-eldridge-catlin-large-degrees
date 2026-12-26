@@ -2671,9 +2671,9 @@ At equality \(n=(a+1)(b+1)-1\) we have \(P=b+1\) and \(s=-1\), already included 
 
 \section{Scope of the finite checks}\label{sec:verification}
 
-The accompanying program uses integer and rational arithmetic.
-It checks finite constructions and selected algebraic estimates.
-The general packing arguments, including the existence of the colorings, the probability estimates and the limiting arguments, are analytic.
+The accompanying Python program uses integer and rational arithmetic to check finite constructions and selected algebraic estimates.
+The proofs of the general packing results are analytic.
+We describe the separate Lean~4 formalization in \secref{formalization}.
 
 \subsection{Large degree bounds}
 
@@ -2715,6 +2715,65 @@ An independent recursion counts labeled graphs by residual degree sequences.
 The program checks each permutation and each mapped edge.
 The 304,393 graph pairs tested include repeated isomorphism types.
 
+\section{Formalization}\label{sec:formalization}
+
+The accompanying Lean~4 libraries use the definition of packing in \secref{intro}, allowing different vertex sets of the same order.
+The \emph{bridge} library checks how the two degree ranges combine.
+The \emph{core} library includes the bridge and proves further cases of the product bound.
+In both libraries the conclusion of Theorem~\ref{thm:orders} is conditional.
+The hypotheses below occur explicitly in the theorem statements.
+The only axioms used in the exported proofs are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Combining the degree ranges.}
+The bridge handles edgeless graphs and proves the matching case of \secref{endpoint}, mapping the isolated vertices bijectively to the unused vertices.
+Put \(D=\max\{2,\lceil D_0\rceil\}\).
+For a given family \(N(i)\), \texttt{full\_large\_n} assumes \texttt{LargeDegree} at \(D_0\), the assertion of Theorem~\ref{thm:main} for that cutoff, and \texttt{FixedDegree} at \((i,N(i))\) for \(2\le i<D\).
+The latter gives packing for every \(n\ge N(i)\) and every opposite bound \(b\) satisfying the product inequality.
+For \(n\ge\max_{1\le i<D}N(i)\) the conclusion uses the actual maximum degrees and includes equality.
+The version for upper bounds is \texttt{stitch\_bounds}.
+The theorem \texttt{absolute\_order} assumes a large-degree cutoff exists and each \(i\ge2\) has a threshold.
+It sets \(N(1)=1\) and chooses one order threshold independently of the graphs.
+The bridge needs no monotonicity of \(N\) and does not derive~\eqref{eq:fd-threshold}.
+
+\paragraph{Unconditional cases.}
+Both libraries prove packing for \(2ab<n\).
+The core library proves the product implication at every order when either maximum degree is at most two.
+For \(a\ge1\), let \(f\) count the vertices of \(G\) outside components \(K_{a+1}\).
+Lean also proves packing under the product bound when \(f\le a+1\).
+For fixed \(a\) and large \(n\) this covers only part of the range \(f\le\delta n\) in \secref{few}.
+Other checked results include equitable coloring with prescribed balanced sizes and the short-clique obstruction for \(a,b\ge2\).
+
+\paragraph{The remaining pairs.}
+The proof of \texttt{failure\_core} reduces a hypothetical failure to a pair satisfying \texttt{Remaining}.
+In particular both maximum degrees are at least three and \(ab+a+b\le n\le2ab\).
+For \(D_0\ge5\), \texttt{assembled} gives the product implication at the actual degrees for \(n\ge\max_{1\le i<D}n_*(i)\) under two further hypotheses.
+
+\smallskip
+\emph{Large degrees.}
+For every remaining pair with \(\min(a,b)\ge D_0\), \texttt{LargeInput} requires a finite family of at least two distinct bijections with events covering the conflicts, injective exchanges and bounds on the charges at each coordinate.
+Lean proves the extraction estimates at each admissible integer scale and deduces a packing from the exchange data by counting and the finite uniform case of Lemma~\ref{lem:avoid}.
+Two distinct packings already give such a family with no bad events.
+Conversely, the supplement to the core library shows that every such experiment yields at least two distinct packings.
+The repeated exclusions, choice of scales, simultaneous colorings and sparse placements needed for the construction in \secref{finish} remain analytic.
+
+\smallskip
+\emph{One fixed degree.}
+The core library defines \(n_*(a)\) in~\eqref{eq:fd-threshold} noncomputably and proves the truncation and size bounds.
+For \(a\ge3\) and \(n\ge n_*(a)\), it derives the preparation conditions for a remaining pair, including residual class counts, matching bounds for double requests and, when \(f>\delta n\), separated centers.
+The counts use \(-1\le s\le r-2\) from~\eqref{eq:fd-host}. The predicate \texttt{rowSizes} imposes no condition for \(s<-1\).
+For each \(3\le i<D\), \texttt{FixedInput} is required both for \(f\le\delta n\) and for \(f>\delta n\).
+For every prepared pair on its branch it supplies a valid placement outside an independent set of at least two buffers and bounds on the available images.
+Lean derives Hall's inequalities and completes the packing.
+The sparse completion in \secref{few} proceeds differently.
+Its construction and parity repair, the regular partition, the price assignment, the queue and the witness estimates remain analytic.
+Without the two general constructions, the Lean proofs of Theorem~\ref{thm:main} and of Theorem~\ref{thm:fixed} for \(a\ge3\) are conditional.
+
+\paragraph{The slack threshold.}
+For \(0<\varepsilon\le1/2\), Lean checks the rounding in Corollary~\ref{cor:slack} and the obstruction for each integer \(d\ge2\) below the proposed cutoff.
+For \(D_0\ge5\) and \(0<\varepsilon\le1/(D_0+1)\), the proof of the exact formula assumes \texttt{LargeDegree} or \texttt{LargeInput} at \(D_0\) for sufficiency.
+The asymptotic estimate is analytic.
+
+\clearpage
 \appendix
 
 \section{Packing by repeated exclusions}\label{sec:reduction}
@@ -4440,7 +4499,7 @@ The repeated-exclusion argument also draws on the first note.
 All the arguments needed here are included above.
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. \mbox{AI assistants (Antigravity and Codex)} contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \phantomsection

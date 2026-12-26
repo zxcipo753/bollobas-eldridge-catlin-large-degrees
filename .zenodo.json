@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -20,7 +20,8 @@
     "Bollobás–Eldridge–Catlin conjecture",
     "extremal graph theory",
     "equitable coloring",
-    "spanning embeddings"
+    "spanning embeddings",
+    "Lean 4"
   ],
   "access_right": "open",
   "license": "mit",
