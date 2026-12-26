@@ -4,7 +4,7 @@
 \usepackage{booktabs,enumitem,xcolor}
 \usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
 \definecolor{ink}{RGB}{23,64,100}
-\hypersetup{pdftitle={The Bollobás–Eldridge–Catlin conjecture for large degree bounds},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Extremal graph theory and graph packing}}
+\hypersetup{pdftitle={The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Extremal graph theory and graph packing}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -21,34 +21,36 @@
 \clubpenalty=7000
 \widowpenalty=7000
 \displaywidowpenalty=5000
-\setcounter{tocdepth}{2}
-\title{\bfseries The Bollobás--Eldridge--Catlin conjecture\\ for large degree bounds}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=3}
+\title{\bfseries The Bollobás--Eldridge--Catlin conjecture\\ for all sufficiently large orders}
 \author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 26, 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-Two graphs of order \(n\) pack if a bijection between their vertex sets takes edges to nonedges.
-We prove the Bollobás--Eldridge--Catlin bound \((a+1)(b+1)\le n+1\) for graphs of maximum degrees at most
-\(a\) and \(b\) whenever both bounds are sufficiently large.
-The degree ratio is unrestricted. A repeated-exclusion argument reduces the proof to a graph with almost complete neighborhoods on average.
-We organize its dense parts as rows of an array and distinguish edges between parts from the demands of vertices outside them.
-Colorings with prescribed class sizes control these demands, including when only one graph has dense parts covering almost all vertices.
-Together with either of two bounded-degree results, the theorem gives the conjecture for all sufficiently large orders.
+Two graphs of order \(n\) pack if a bijection between their vertex sets takes every edge of the first to a nonedge of the second.
+We prove that for all sufficiently large \(n\), any two simple graphs of order \(n\) with maximum degrees \(a,b\) satisfying
+\((a+1)(b+1)\le n+1\) pack.
+The proof is self-contained and includes equality.
+When both degree bounds are large, repeated exclusions reduce the problem to arranging dense parts in an array.
+We control the demands of the remaining vertices while prescribing integer class sizes.
+For a fixed smaller degree bound, we give a recursive order threshold.
+The argument uses a clique tiling with a parity correction when almost all vertices lie in complete components, and an exactly balanced assignment to regular pairs otherwise.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Let \(A\) and \(B\) be finite simple graphs on sets of size \(n\). A \emph{packing} is a bijection
-\(\pi:V(A)\to V(B)\) for which \(xy\in E(A)\) implies \(\pi(x)\pi(y)\notin E(B)\).
+Let \(A\) and \(B\) be simple graphs of order \(n\).
+A \emph{packing} is a bijection \(\pi:V(A)\to V(B)\) such that
+\(xy\in E(A)\) implies \(\pi(x)\pi(y)\notin E(B)\).
 Equivalently, \(A\) embeds in the complement of \(B\).
-The conjecture of Bollobás and Eldridge~\cite{BE} and Catlin~\cite{Cat74,Cat} predicts a packing whenever
-\[
-  (\Delta(A)+1)(\Delta(B)+1)\le n+1.
-\]
-Our result gives a uniform threshold on the degree bounds.
+Bollobás and Eldridge~\cite{BE} and Catlin~\cite{Cat74,Cat} conjectured that
+\((\Delta(A)+1)(\Delta(B)+1)\le n+1\) suffices.
+We first give a uniform result for large degree bounds.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Large degree bounds]\label{thm:main}
 There is an absolute constant \(D_0\) such that for all integers \(a,b,n\) with
 \[
        \min\{a,b\}\ge D_0,\qquad (a+1)(b+1)\le n+1,
@@ -56,38 +58,66 @@ There is an absolute constant \(D_0\) such that for all integers \(a,b,n\) with
 any two simple graphs \(A,B\) of order \(n\) with \(\Delta(A)\le a\) and \(\Delta(B)\le b\) pack.
 \end{theorem}
 
-Put \(P=a+1\) and \(Q=b+1\).
-In particular the theorem applies at \(n=PQ-1\), even along sequences on which one degree bound grows more slowly than every positive power of the other.
-At equality the relative slack in the product \(ab\) is only \((a+b)/n\).
-Our argument gives no numerical value of \(D_0\).
+The ratio of the bounds is unrestricted.
+For each fixed \(a\ge1\), Theorem~\ref{thm:fixed} gives a second result with an explicit recursive threshold \(n_*(a)\) on the order and no lower bound on \(b\).
+Together these give our main conclusion.
 
-\begin{corollary}[With the bounded-degree theorem]\label{cor:orders}
-There is an \(n_0\) such that the Bollobás--Eldridge--Catlin conjecture holds for every \(n\ge n_0\).
-\end{corollary}
+\begin{theorem}[All sufficiently large orders]\label{thm:orders}
+There exists an absolute integer \(n_0\) such that for every \(n\ge n_0\) and every pair of simple graphs \(G_1,G_2\) of order \(n\),
+\[
+  (\Delta(G_1)+1)(\Delta(G_2)+1)\le n+1
+  \quad\Longrightarrow\quad G_1\text{ and }G_2\text{ pack}.
+\]
+\end{theorem}
 
-\begin{proof}
-Fix an integer \(D\ge D_0\).
-If both actual maximum degrees are at least \(D\), apply Theorem~\ref{thm:main} to those degrees.
-If either graph is edgeless the conclusion is immediate.
-In the other cases apply Kim and Liu~\cite[Theorem~1.3]{KL} or Lin and Yang~\cite[Theorem~1.1]{LY} with the fixed bound \(D\) on the smaller maximum degree.
-Either result supplies an order threshold depending only on \(D\).
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{thm:orders}]
+Put
+\[
+ D=\max\{2,\lceil D_0\rceil\},\qquad
+ n_0=\max_{1\le i<D} n_*(i).
+\]
+Write \(a\le b\) for the two actual maximum degrees, interchanging the graphs if necessary.
+The inverse of a packing packs the graphs in the other order.
+If \(a=0\), any bijection works.
+If \(1\le a<D\), then \(n\ge n_*(a)\), so Theorem~\ref{thm:fixed} applies with the original product bound unchanged.
+If \(a\ge D\), both degrees meet the hypothesis of Theorem~\ref{thm:main}.
 \end{proof}
 
-Only the corollary uses this external input.
-The argument leaves open the conjecture at the remaining finite orders and the problem of giving effective thresholds.
+This choice of \(n_0\) requires no monotonicity of \(n_*(i)\).
+We obtain no numerical value for \(D_0\) or \(n_0\), and we leave the remaining finite orders open.
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{4.5pt}\@dottedtocline{1}{0pt}{2.3em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 
 \subsection{The endpoint and earlier bounds}\label{sec:history}
 
+Put \(P=a+1\) and \(Q=b+1\).
 The switching argument of Catlin and of Sauer and Spencer~\cite{Cat,SS} gives packing for \(2ab<n\).
-Csaba, Shokoufandeh and Szemerédi~\cite{CSS} proved the conjectured inequality for maximum degree three on one side and sufficiently large order.
-Kaul, Kostochka and Yu~\cite{KKY} obtained the sufficient bound \(PQ\le 0.6n+1\) when both maximum degrees are at least \(300\).
-Kun announced a large-order solution in 2009, as recorded by Kim and Liu~\cite[p.~2]{KL}.
-See also the seminar announcement~\cite{Kun}.
-We do not rely on that announcement.
+Aigner and Brandt~\cite{AB} settled the case of maximum degree at most two on one side.
+Csaba, Shokoufandeh and Szemerédi~\cite{CSS} proved the case of maximum degree three for large orders.
+Kaul, Kostochka and Yu~\cite{KKY} proved sufficiency of \(PQ\le0.6n+1\) when both maximum degrees are at least \(300\).
+Kun announced a large-order solution in 2009~\cite{Kun}, as recorded by Kim and Liu~\cite[p.~2]{KL}.
+
+For one bounded maximum degree the exact large-order conclusion is already known from Lin and Yang~\cite[Theorem~1.1]{LY} and Kim and Liu~\cite[Theorem~1.3]{KL}.
+Our proof in Sections~\ref{sec:fixed}--\ref{sec:embed} gives the order bound by a finite recursion.
+The split according to the number of vertices outside complete components, the sparse parts and the matching obstruction have close counterparts in Part~I of~\cite{KL}.
+For the underlying extremal argument for clique factors see Gan, Han and Hu~\cite{GHH}.
+The movable vertices, perturbation of weights, two roles of an induced three-vertex path and truncation by distance are closely related to Section~3 of~\cite{LY}.
+Here each vertex perturbs the prices independently and draws uniformly from several of the cheapest permissible classes.
+At the first critical price cut we compare two orders at a path endpoint.
+We give the full spanning embedding argument.
+Neither bounded-degree theorem is needed as an input.
 
 Kim and Liu~\cite[Theorem~1.4]{KL} prove that \(ab\le(1-\varepsilon)n\) suffices when both degrees are sufficiently large in terms of fixed \(\varepsilon>0\).
 Kang, Kim and Zhang~\cite[Theorem~1.4]{KKZ} give the general bound \(ab\le (1-\min(a,b)^{-1/100})n\) for sufficiently large minimum of the two maximum degrees.
-At \(n=PQ-1\), the available slack tends to zero on the scale \(1/a+1/b\).
+At \(n=PQ-1\), however, \(1-ab/n=(a+b)/n\), on the scale of \(1/a+1/b\).
+Theorem~\ref{thm:main} reaches this point even when one degree grows more slowly than every positive power of the other.
 Substituting this varying slack into a fixed-parameter result would require uniform control of the degree threshold.
 
 For every \(P,Q\ge3\), the endpoint fails one vertex below it. In the classical short-clique example~\cite[Example~2.8]{Survey}, take
@@ -96,7 +126,7 @@ For every \(P,Q\ge3\), the endpoint fails one vertex below it. In the classical 
 \]
 Each full clique of \(A\) must meet all \(P\) cliques of \(B\) under any packing.
 The shortest clique of \(B\) has only \(Q-2\) vertices for \(Q-1\) such demands.
-More generally, prescribed class sizes in the case where one graph is a disjoint union of cliques are treated by Kim and Xiang~\cite{KX}.
+More generally, prescribed class sizes in the case where one graph is a disjoint union of cliques are treated by Kim and Xiang~\cite[Theorem~1.1 and Corollary~1.4]{KX}.
 
 We also recall the parity example in \cite[Section~14.1]{KL}, cf.~\cite[Examples 2.8--2.9]{Survey}. Take \(P\ge 3\) and even \(Q\ge4\) and put
 \[
@@ -137,7 +167,7 @@ Hence \(D_*(\varepsilon)=d\).
 Solving \(\varepsilon d^2-2(1-\varepsilon)d+1-\varepsilon>0\) gives the stated rounding, including the case of an integral larger root.
 \end{proof}
 
-In the lower bound, the order of the short-clique example depends on \(\varepsilon\).
+In this lower bound the order of the short-clique example depends on \(\varepsilon\).
 Allowing the minimum order to depend on \(\varepsilon\) changes the question, as in \cite[Section~14.2]{KL}.
 
 \subsection{Where the difficulty lies}\label{sec:guide}
@@ -157,14 +187,14 @@ If only one is retained, each of the \(Q\) outside vertices in the other column 
 These demands can add up to \(d\) if concentrated in one row.
 They must be controlled at the rows actually chosen. A family of such examples at many scales is given in \secref{examples}.
 
-Davis~\cite{Davis} gives a triangle stability theorem that already implies the reduction to one graph with
+Davis~\cite[Section~5 and the main theorem]{Davis} gives a triangle stability result that already implies the reduction to one graph with
 vanishing average neighborhood defect in a growing sequence of counterexamples.
 Related grid arguments for prescribed parts and capacities appear in~\cite{DavisGrid}.
 We give a self-contained reduction in \appref{reduction}.
 The rest of the proof starts with arbitrary graphs, extracts the parts, and controls both kinds of
 interaction even when one remainder occupies a positive fraction of its graph.
 
-\paragraph{Plan of the proof.}
+\paragraph{The large-degree argument.}
 \secref{extract} separates the two types of weights. \secref{targets} states the coloring requirements and
 explains the integer constraints proved in \appref{margins}.
 For bounded class sizes, we construct independent sets with exact marginal probabilities and then permute the classes (\secref{bounded} and \appref{tilings}).
@@ -175,10 +205,24 @@ The extra placement needed when only one remainder is small is treated in \secre
 \appref{sparse}. \secref{finish} constructs the final bijection and completes the proof of
 Theorem~\ref{thm:main}.
 
-\paragraph{Notation.}
+\paragraph{The fixed-degree argument.}
+Write \(r=a+1\) for the fixed number of colors.
+A copy of \(K_r\) in a graph of maximum degree \(a\) is a whole component.
+When such components cover almost all vertices, \secref{few} arranges them in rows.
+A sparse part of the host may require a row to take two vertices there, or none.
+The one-vertex difference between \(rP\) and \(rP-1\), now with \(P=\lfloor(n+1)/r\rfloor\), determines where a short color class can go.
+In the other case many vertices have a missing edge in their neighborhood or have lower degree.
+In \secref{prices} this gives enough freedom to balance an assignment to dense regular pairs.
+\secref{embed} turns the assignment into a bijection.
+
+The two arguments share the tiling lemma of \appref{tilings}.
+We include proofs of equitable coloring~\cite{HS}, Hall's criterion~\cite{Hall} and the fixed point theorem~\cite{Brouwer} in \appref{classical}.
+For equitable coloring we follow DeBiasio's cut proof~\cite[Section~2]{DB}.
+
+\subsection{Notation}\label{sec:notation}
 Write \([m]=\{1,\ldots,m\}\), \(N_G(v)\) for the open neighborhood and \(N_G[v]=N_G(v)\cup\{v\}\).
 For a set \(U\), \(N_G(U)\) is the union of the open neighborhoods of its members.
-We use \(e(G)\) for the edge count, \(e_G(U,V)\) for the number of edges between disjoint sets, and \(d_G(v)\) for degree.
+We use \(e(G)\) for the edge count, \(e_G(U)=e(G[U])\), \(e_G(U,V)\) for the number of edges between disjoint sets, and \(d_G(v)\) for degree.
 We omit subscripts when the graph is specified.
 Write \(z_+=\max(z,0)\), \((z)_j=z(z-1)\cdots(z-j+1)\), and use \(x\pm y\) for a quantity in \([x-y,x+y]\).
 All logarithms are natural unless a base is specified. A balanced list of integer counts has entries differing by at most one.
@@ -196,6 +240,7 @@ about the transposed construction interchanges the graphs and all their row and 
 \section{Reduction and extraction of dense parts}\label{sec:extract}
 
 \subsection{Two possible limits}\label{sec:reducer}
+For the large-degree argument we return to \(P=a+1\) and \(Q=b+1\).
 Suppose Theorem~\ref{thm:main} fails.
 There is a sequence of counterexamples with \(\min(a,b)\to\infty\).
 We use the two assertions of Proposition~\ref{prop:reduction} in \appref{reduction}.
@@ -583,7 +628,9 @@ The proof uses the following selection rule.
 Suppose the currently available vertices have at most \(D\) closed neighbors each, with at least \(D\) vertices available.
 For each \(v\) complete its closed neighborhood arbitrarily to a deletion set \(E_v\) of size \(D\).
 Choose one vertex with a stationary probability vector \(p\) of the Markov chain that from \(v\) moves uniformly into \(E_v\), and delete \(E_v\).
-Such a vector exists by taking a limit point of Cesàro averages.
+For a transition matrix \(T\) and any initial probability row vector \(u\), the averages
+\(p_j=j^{-1}\sum_{i=0}^{j-1}uT^i\) have a convergent subsequence in the probability simplex.
+Since \(p_jT-p_j=(uT^j-u)/j\to0\), its limit is stationary.
 At each step, conditionally on the past,
 \begin{equation*}
         \Pr(x\text{ chosen})=\Pr(x\text{ deleted})/D .
@@ -714,7 +761,7 @@ Thus the local gap and hence the nonedge condition persist with room.
 
 Stop at the first loss of any required bound.
 Up to this stop, increments are \(O_{t,\zeta}(1/N)\), and there are only polynomially many tests in \(N\).
-The bounded-increment exponential estimate of \secref{simult} makes failure probability tend to zero.
+The bounded-increment exponential estimate of \secref{probability} makes failure probability tend to zero.
 
 For each designated neighborhood the number of bad classes is a sum of indicators of conditional means at
 most \(\epsilon/10\), so the same argument with normalization by \(N\) gives property 2, leaving room for
@@ -1449,7 +1496,9 @@ Fix a small sampling probability \(\mu>0\) depending only on the mixed-case lowe
 At high-degree source vertices \(x\), of degree at least \(0.9d\), seek \(g_0 m\) target centers with two
 retained neighbor images, for \(g_0>0\) depending only on \(\omega\).
 Choose a subset of the source meeting every neighborhood in at most \(2\mu d\) vertices and each high
-neighborhood in at least \(\mu d/2\), by independent sampling and the local lemma with degree \(O(d^2)\).
+neighborhood in at least \(\mu d/2\), by independent sampling at rate \(\mu\).
+Each failure has probability \(\exp(-\Omega_\mu(d))\) by \secref{probability}, since the source degree is at most \(1.1d\) for sufficiently small errors.
+It shares a variable with \(O(d^2)\) others, so Lemma~\ref{lem:avoid} applies with weights \(d^{-3}\).
 Let \(T\) be the sampled set.
 As in \secref{tickets}, each of its members proposes an independent uniform target. A ticket at a pair of
 inputs records a common neighbor of their proposals with mass \(1/Q'\).
@@ -1623,7 +1672,7 @@ These outputs comprise all but a vanishing proportion of the line, by summing fi
 In a mixed row send satellites only to private \(Y\) positions, with at least \(\alpha P/4\) choices.
 The relative output losses there tend to zero.
 All grid outputs retain at least \(\delta_A P/10\) or \(\delta_B Q/10\) ordinary choices.
-Hall's criterion now gives a bijection on each line.
+Lemma~\ref{lem:hall} now gives a bijection on each line.
 More explicitly, small input sets have enough outputs at one input, larger ones include an ordinary
 member, and those missing fewer than the minimum output count see the whole line.
 At an ordinary claim one may exchange with at least half the available inputs at that output since the
@@ -1807,9 +1856,828 @@ This has sum \(d\) and is treated by the heavy join or the light tests.
 The argument uses bounds per line and per object at every level, with no factor for the number of such pairs.
 In this way the extraction can leave an intermediate-defect component in the remainder even when no partition of it meets a much smaller exterior cap.
 
-\subsection{Scope of the finite checks}\label{sec:verification}
+\clearpage
 
-The companion script checks finite graph identities, array packings, loss bounds, exact deletion kernels
+\section{Packing with one fixed degree bound}\label{sec:fixed}
+
+We turn to the second ingredient of Theorem~\ref{thm:orders}.
+Apart from the notation, only the tiling lemma of \appref{tilings} and the elementary arguments of \appref{classical} will be needed from outside Sections~\ref{sec:fixed}--\ref{sec:embed}.
+In particular, there is no large-degree hypothesis in this part.
+
+\begin{theorem}[One fixed degree bound]\label{thm:fixed}
+For every integer \(a\ge1\) there is an effectively specified integer \(n_*(a)\) with the following property.
+For all integers \(n\ge n_*(a)\) and \(b\ge0\), if \(G,B\) are simple graphs of order \(n\) with
+\begin{equation*}
+\Delta(G)\le a,\qquad \Delta(B)\le b,\qquad (a+1)(b+1)\le n+1,
+\end{equation*}
+then \(G\) and \(B\) pack.
+\end{theorem}
+
+\subsection{The endpoint and the two cases}\label{sec:endpoint}
+
+In this part \(G\) is the graph to embed and \(H=\overline B\) is the host.
+We use fresh notation \(r=a+1\) and \(P=\lfloor(n+1)/r\rfloor\).
+Writing \(n+1=rP+j\) with \(0\le j<r\) and putting \(s=j-1\), we have
+\begin{equation}\label{eq:fd-host}
+n=rP+s,\qquad -1\le s\le r-2,\qquad
+ |V(H)\setminus N_H(v)|=1+d_B(v)\le b+1\le P.
+\end{equation}
+Nonneighbors include the vertex itself.
+Thus the minimum degree required of the host is precisely
+\(n-P=\lceil(an-1)/(a+1)\rceil\).
+The construction uses only this upper bound on the number of nonneighbors.
+
+If \(r=2\), then \(G\) consists of a matching and isolated vertices, and
+\(\delta(H)\ge\lfloor n/2\rfloor\).
+For any two vertices left uncovered by a maximum matching \(M\), all their neighbors are covered and their combined degree is at most \(2|M|\).
+Indeed, three incidences with one matched edge would give an augmenting path of length three.
+This contradicts \(2|M|\le n-2<2\lfloor n/2\rfloor\).
+Hence \(H\) contains a matching of size \(\lfloor n/2\rfloor\), which suffices.
+Set \(n_*(1)=1\).
+
+Suppose \(r\ge3\).
+Each copy of \(K_r\) in \(G\) is a whole component.
+Write
+\begin{equation*}
+G=\left(\bigsqcup_{i=1}^{K} K_r\right)\sqcup F,\qquad f=|V(F)| .
+\end{equation*}
+Thus \(K\) counts the complete components of order \(r\).
+If \(f\) is small, we organize the host around sparse sets of size about \(P\).
+For instance, a sparse part with \(P+2\) vertices may have to supply two vertices to each of two distinct cliques.
+Its internal minimum degree pays for those two edges.
+After balancing these parts, one potential parity problem occurs when the remaining cliques have size two.
+
+For \(f\) large we use a different property of \(F\).
+At a vertex with \(r-1\) neighbors, a uniformly random order gives each possible count of earlier neighbors probability \(1/r\).
+Each earlier neighbor can rule out up to about \(1/r\) of the classes of a dense reduced graph.
+Choosing the cheapest available classes thus nearly meets every cumulative demand in price order.
+Nonadjacent neighbors give a strict gain at the difficult cuts in that order.
+The first cut needs a separate argument at the \emph{end} of an induced three-vertex path.
+We prove the strict gain, balance by continuity, repair integer discrepancies and give the embedding argument for the resulting regular pairs.
+
+The order requirements below are collected in \secref{threshold}.
+We first construct the regular pairs needed in both cases.
+
+\subsection{Regular pairs and a reduced graph}\label{sec:regular}
+
+A pair of disjoint sets \(V,W\) is \(\epsilon\)-regular if on every subpair of relative sizes at least \(\epsilon\) on both sides its edge density differs from the pair density by at most \(\epsilon\).
+If the pair is \(\epsilon\)-regular of density at least \(d\) and \(T\subseteq W,\ |T|\ge\epsilon |W|\), fewer than \(\epsilon|V|\) vertices have fewer than \((d-\epsilon)|T|\) neighbors in \(T\).
+Indeed, a set of at least \(\epsilon|V|\) such vertices together with \(T\) would contradict regularity.
+We call the other vertices \emph{typical} into \(T\).
+
+Given \(0<d<1/100\), \(0<\epsilon\le d^4\) and an integer \(m_0\ge 10/d\), define
+\begin{equation}\label{eq:fd-reg}
+\begin{split}
+ T&=\lceil 4\epsilon^{-5}\rceil,\quad L(j)=\lceil100\epsilon^{-6}2^j\rceil,\\
+ M_0&=2m_0,\quad M_{i+1}=4M_i L(M_i),\quad M=M_T,\\
+ N_{\rm reg}&=\lceil100 M L(M)\epsilon^{-2}\rceil .
+ \end{split}
+\end{equation}
+\begin{lemma}\label{lem:regular}
+On \(v\ge N_{\rm reg}\) vertices a graph \(J\) has \(m_0\le m\le M\) disjoint classes of the same size \(N\), leaving out at most \(3\sqrt\epsilon\,v\) vertices.
+Join two different classes in \(R\) when the pair is \(\epsilon\)-regular of density at least \(d\).
+Then
+\begin{equation}\label{eq:fd-deg}
+\delta(R)/m\ge\delta(J)/v-5d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with \(2m_0\) equal classes and the leftover vertices as singletons.
+Keep exceptions as singletons in every refinement.
+The mean square of the cell densities in the ordered adjacency matrix, weighted by cell areas divided by \(v^2\), never decreases, by the variance identity.
+With \(j\) equal classes of size \(N'\), if more than \(\epsilon j^2\) unordered pairs fail regularity, refine the sets by all witnesses, into at most \(2^j\) atoms per class.
+Each failed ordered cell gains more than \(\epsilon^4\) in conditional mean square, by the subcell of relative area at least \(\epsilon^2\) and density gap greater than \(\epsilon\).
+Cut each atom into pieces of size \(\lfloor N'/L(j)\rfloor\), making the remainders exceptional.
+The remainders cost at most \(j2^j N^\prime/L(j)\le\epsilon^6v/100\) vertices per round.
+Through \(T\) rounds the total exception is at most \(\epsilon v\), including the initial remainder.
+The size bound in \eqref{eq:fd-reg} ensures \(N'\ge 2L(j)\) at every step, by induction.
+Each old class yields at least one piece and at most \(2L(j)\) pieces, so the new count is between \(j\) and \(4jL(j)\).
+Thus each refinement gains at least \(\epsilon^5/2\) in total energy, forcing termination since the energy is at most one.
+At termination there are at most \(\epsilon j^2\) irregular pairs.
+Discard classes incident to more than \(\sqrt\epsilon\,j\) irregular pairs, at most \(2\sqrt\epsilon\,j\) classes.
+Averaging degrees out of a remaining class, the discarded vertices and initial exceptions cost at most \(3\sqrt\epsilon\,v\), irregular pairs at most \(\sqrt\epsilon\,v\), the class itself at most \(v/m_0\), and thin pairs at most \(dv\).
+For a retained class the contribution of dense regular pairs is at most its reduced degree times \(N\).
+Since \(4\sqrt\epsilon+1/m_0+d\le5d\) and \(mN\le v\), the claimed degree bound follows.
+\end{proof}
+
+\subsection{Embedding a small colored graph}\label{sec:smallgraph}
+
+Fix
+\begin{equation*}
+d_s=(100r^2)^{-1},\quad \epsilon_s=(d_s/10)^{10r},\quad
+ m_s=\lceil 10/d_s\rceil
+\end{equation*}
+and write \(M_s,N_s\) for the outputs of \eqref{eq:fd-reg} with \(d_s,\epsilon_s,m_s\) in place of \(d,\epsilon,m_0\).
+The subscript here denotes this small-graph application and is independent of the remainder \(s\).
+
+\begin{lemma}\label{lem:smallgraph}
+Suppose \(2\le k\le r\), \(J\) has order \(v\ge N_s\) and \(\delta(J)/v\ge1-1/k-d_s\).
+Then every properly \(k\)-colored graph of maximum degree at most \(r-1\) and order at most \(\epsilon_s v/(4M_s)\) embeds in \(J\).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:fd-deg} we find a \(K_k\) greedily since \((k-1)(1/k+6d_s)<1\).
+Use one class for each color.
+At each choice keep the intersections of the neighborhoods already required for every future vertex.
+Choose an unused image typical into the intersections of all future neighbors.
+Each intersection stays of size at least \((d_s/2)^r N\).
+The used vertices and the fewer than \(r\epsilon_s N\) atypical choices cannot exhaust this, since \(N\ge v/(2M_s)\).
+When only one color is used, independence alone suffices.
+\end{proof}
+
+\section{Few vertices outside complete components}\label{sec:few}
+
+In this case the main task is to place the \(K\) copies of \(K_r\).
+A sparse host part of size close to \(P\) can usually give one vertex to each clique.
+The first issue is to count exactly how many rows need a second vertex or none at all.
+The second is to arrange the vertices of \(F\) so that these row counts are feasible even when \(s=-1\).
+
+Let \(C=10^6r^6\), as in Lemma~\ref{lem:dense}, and retain \(M_s,N_s,\epsilon_s\) from \secref{smallgraph}.
+Define
+\begin{equation}\label{eq:fd-sparse}
+\begin{aligned}
+ \beta_0&=1/C,\qquad c_j=(\beta_j/(2C))^{10r^2},\qquad
+ \beta_{j+1}=c_j^{100}\quad (0\le j\le r),\\
+ \delta&=\min\{\beta_{r+1}^2,\ \epsilon_s/(100r M_s)\}.
+ \end{aligned}
+\end{equation}
+Assume throughout this section that \(f\le\delta n\).
+Require \(P\ge\max\{c_r^{-200},4N_s\}\).
+
+\subsection{Finding the sparse parts}\label{sec:parts}
+
+Let \(q_j\) be the maximum number of disjoint sets of size \(\lceil(1-\beta_j)P\rceil\) spanning fewer than \(\beta_j P^2\) edges each in \(H\).
+These \(r+2\) numbers are nonincreasing since a larger set can be trimmed.
+Moreover \(0\le q_j\le r\), as \((r+1)(1-\beta_0)P>rP+r-2\ge n\).
+Choose \(0\le j\le r\) with \(q_{j+1}=q_j=q\), and take a witnessing family \(A_1,\ldots,A_q\) for \(j+1\).
+Write
+\begin{equation*}
+c=c_j,\quad \lambda=\beta_{j+1}=c^{100},\quad
+ k=r-q,\quad \alpha=1/(100r),\quad \sigma=\alpha/(100r).
+\end{equation*}
+Form
+\begin{equation*}
+X_i=\{x:|N_H(x)\cap A_i|<\alpha P\},\qquad
+ Y=V(H)\setminus\bigcup_i X_i .
+\end{equation*}
+The \(X_i\)'s are disjoint since membership costs at least \((1-\lambda-\alpha)P\) nonneighbors in \(A_i\).
+The number lost from \(A_i\) is at most \(2\lambda P/\alpha\).
+There are at most \(3\lambda P^2\) ordered nonneighbor incidences from \(A_i\) to its exterior, by summing \(P-|A_i|+d_{H[A_i]}(x)\) over \(x\in A_i\).
+This bounds the additions by \(4\lambda P\).
+Consequently
+\begin{equation}\label{eq:fd-parts}
+\begin{split}
+ &|X_i\triangle A_i|\le 4\lambda P/\alpha,\quad
+ \big||X_i|-P\big|\le 5\lambda P/\alpha,\\
+ &x\in X_i\ \Longrightarrow\ |(V(H)\setminus X_i)\setminus N_H(x)|\le 2\alpha P,\\
+ &x\notin X_i\ \Longrightarrow\ |N_H(x)\cap X_i|\ge \alpha P/2 .
+ \end{split}
+\end{equation}
+Call a vertex \emph{good} if it misses at most \(\sigma P\) vertices in each \(X_i\) to which it does not belong.
+Call all other vertices \emph{bad}.
+All but at most \(20r\lambda P/(\alpha\sigma)\) vertices are good, by the preceding incidence bound and the changes of sets.
+Indeed, for a fixed part one can exclude the vertices lost from \(A_i\) first.
+Every other exterior vertex failing the test already missed at least \(\sigma P-4\lambda P/\alpha\ge\sigma P/2\) vertices of \(A_i\).
+For \(k\ge1\),
+\begin{equation}\label{eq:fd-rich}
+S\subseteq Y,\quad |S|\ge(1-\beta_j/2)P
+                   \ \Longrightarrow\ e_H(S)\ge(\beta_j/2)P^2 .
+\end{equation}
+Indeed, deleting the \(A_i\)'s from \(S\) leaves enough vertices to contradict \(q_j=q\) if the bound fails.
+The removal costs at most \(2r\lambda P/\alpha<\beta_j P/2\), so we could take the remaining set trimmed to size \(\lceil(1-\beta_j)P\rceil\), using the trimmed \(A_i\)'s as the first \(q\) sets.
+
+\subsection{Integer demands at the endpoint}\label{sec:rowdemands}
+
+Set \(h_0=P-K\), so \(f=rh_0+s\), \(h_0\ge0\), and \(h_0\ge1\) if \(s=-1\).
+Equitably \(r\)-color \(F\) by Lemma~\ref{lem:equitable}.
+For \(s\ge0\) exactly \(s\) classes have size \(h_0+1\), the rest \(h_0\).
+For \(s=-1\) one class has size \(h_0-1\), the rest \(h_0\).
+
+Assign one color to each \(X_i\) and the other \(k\) colors to \(Y\). Write \(a_i\) for the size of the color class assigned to \(X_i\).
+For \(s=-1,\ k\ge1\) put the short class in \(Y\).
+For \(s=-1,\ k=0\) put it in an \(X_i\) of size at most \(P-1\), which exists by \eqref{eq:fd-host}.
+For \(k=2,\ s>0\) put exactly one longer class in \(Y\), possible since \(s\le r-2=q\).
+All other choices are free.
+Denote by \(u=f-\sum a_i\) the number of vertices of \(F\) assigned to \(Y\).
+In particular when \(k=2\)
+\begin{equation}\label{eq:fd-parity}
+u=2h_0+\operatorname{sgn}(s).
+\end{equation}
+A row represents one of the \(K\) complete components.
+Giving \(X_i\) one vertex in each row plus its color of \(F\) would use \(K+a_i\) positions.
+We account for any excess by taking two vertices of \(X_i\) in some rows and any deficit by omitting \(X_i\) in others.
+The numbers of doubles and omissions are
+\begin{equation*}
+e_i=(|X_i|-K-a_i)_+,\quad l_i=(K+a_i-|X_i|)_+,\quad
+        e=\sum e_i,\quad l=\sum l_i .
+\end{equation*}
+We have
+\begin{equation}\label{eq:fd-counts}
+|Y|=kK+u-e+l,\qquad
+         e_i\le (|X_i|-P)_+ .
+\end{equation}
+Indeed if \(a_i\ge h_0\) then \(K+a_i\ge P\), while \(a_i=h_0-1\) entails \(|X_i|\le P-1=K+a_i\).
+Assigning the short class to a part of order exactly \(P\) would demand a double even if that part had no internal edge.
+If \(e_i>0\), the graph on \(X_i\) has minimum degree at least \(e_i\), hence contains a matching of size \(e_i\).
+Indeed \(2e_i\le |X_i|\), and two vertices left uncovered by a smaller maximum matching contradict the augmentation test in \secref{endpoint}.
+Fix these disjoint edges for double use of \(X_i\).
+
+We bound the total number of exceptional choices.
+From \eqref{eq:fd-host}, \eqref{eq:fd-sparse}, \eqref{eq:fd-parts} and \(1/P\le c^{200}\),
+\begin{equation}\label{eq:fd-few}
+f+|K-P|+e+l+\big||Y|-kP\big|+
+                 \#\{\text{vertices not good}\}+r^2\le c^{60}P .
+\end{equation}
+For instance \(f\le 2r\lambda^2P,\ |K-P|\le f+1\), and \(e+l\le r(5\lambda P/\alpha+1)\).
+Substitution bounds the left side by
+\begin{equation*}
+\left(10r^2+20r/\alpha+20r/(\alpha\sigma)\right)c^{100}P\le c^{60}P.
+\end{equation*}
+Thus deletions of at most \(10r^2\) times the left side still cost less than \(c^{40}P\).
+In particular the demands below fit in the \(K\) distinct cliques stipulated whenever we use one exceptional demand per clique.
+
+\subsection{Filling the residual part}\label{sec:residual}
+
+An ordinary row has one vertex in each \(X_i\) and \(k\) in \(Y\).
+Every double in \(X_i\) uses a fixed edge, and each omission there counts towards \(l_i\).
+A partially filled row denotes a clique on the filled entries, with the remaining \(X\) entries still to be chosen.
+
+If \(k=0\), then \(l=e+|Y|\).
+Pair each fixed edge with one omission, on its own row.
+They are in different parts because \(e_i l_i=0\).
+Each vertex of \(Y\) occupies another row with one omission.
+All other rows are ordinary.
+There are no colors of \(F\) in \(Y\).
+
+For \(k\ge1\) we use distinct rows for all \(e+l\) exceptions.
+The table gives the demands in \(Y\). When \(q=0\), only the ordinary row occurs.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Row type & Number of rows & Vertices in the sparse parts & Vertices in \(Y\)\\
+\midrule
+One double & \(e\) & \(q+1\) & \(k-1\)\\
+One omission & \(l\) & \(q-1\) & \(k+1\)\\
+Ordinary & \(K-e-l\) & \(q\) & \(k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, take \(r=4\), \(n=4P-1\) and \(K=P-1\).
+The three vertices of \(F\) receive colors of sizes \(1,1,1,0\).
+If there are two sparse parts of sizes \(P+2\) and \(P-1\), each receives one of the singleton colors.
+Then \(u=1\), \(e=2\) and \(l=1\).
+Of the \(2P-2\) vertices of \(Y\), one goes to \(F\), two complete the double rows and three form the triangle in the omission row.
+The remaining \(2(P-4)\) vertices must be paired.
+This is the matching problem for which we will need the parity repair.
+
+For general \(k\ge1\), first use only good vertices of \(Y\) in the following steps.
+
+\begin{itemize}
+\item Embed the subgraph of \(F\) on its \(k\) colors in \(Y\) by Lemma~\ref{lem:smallgraph} when \(k\ge2\).
+The available order is at least \(kP-c^{40}P\), so the bound on nonneighbors gives its degree hypothesis and \eqref{eq:fd-sparse} gives \(u\le f\le\delta n\le\epsilon_s(kP-c^{40}P)/(4M_s)\).
+For \(k=1\) use independence.
+\item For each fixed edge take a \((k-1)\)-clique adjacent to both endpoints.
+Greedy selection works, since before the last choice at least \(kP-c^{40}P-4\alpha P-(k-2)P\) choices remain when \(k\ge2\).
+\item For each omission take a \((k+1)\)-clique.
+After \(k-1\) greedy choices, at least \(P-c^{40}P\) common candidates remain and \eqref{eq:fd-rich} supplies an edge.
+
+\end{itemize}
+
+Next give every bad vertex of \(Y\) its own ordinary row and extend it to a \(k\)-clique with good unused vertices of \(Y\), greedily by \eqref{eq:fd-host}.
+If \(b'\) vertices are handled this way, the remaining order is exactly
+\begin{equation*}
+|Y|-u-(k-1)e-(k+1)l-kb'=k(K-e-l-b')
+\end{equation*}
+by \eqref{eq:fd-counts}, and differs from \(kP\) by less than \(c^{40}P\) by \eqref{eq:fd-few}.
+For \(k=1\) distribute the singletons.
+For \(k\ge2\) apply Lemma~\ref{lem:dense} with \(\beta=\beta_j/2\) to the remaining graph, using \eqref{eq:fd-rich} and \eqref{eq:fd-few}.
+The constant of the lemma is precisely \(c=c_j\), and \(P\ge c_r^{-200}\ge c^{-200}\).
+This finishes the \(Y\) entries unless \(k=2\) and the odd cut occurs.
+
+\subsection{Repairing an odd cut}\label{sec:oddcut}
+
+Suppose the matching fails.
+Undo \emph{all} assignments in \(Y\).
+The failed matching supplied two disjoint sets \(U,V\) of good vertices with no edges across, each of size within \(2c^{40}P\) of \(P\).
+Each vertex misses at most \(2c^{40}P\) in its own set, counting itself, by \eqref{eq:fd-host} and the other set.
+The rest \(Z=Y\setminus(U\cup V)\) has size at most \(5c^{40}P\).
+Assign each vertex of \(Z\) to a side where it has at least \(P/3\) neighbors in the original set \(U\) or \(V\), possible by \eqref{eq:fd-host}.
+A vertex in \(Z\) will be matched to an original vertex on its side, with one possible exception described below.
+
+There are \(e\) singletons adjacent to prescribed double edges, \(l\) triangles, and the \(u\)-vertex induced subgraph of \(F\) to be placed.
+Each of these objects can be placed entirely inside \emph{either} original set.
+This follows for a singleton by \eqref{eq:fd-parts}, and for the others by greedy embedding with at most \(r-1\) earlier neighbors per vertex in a set missing at most \(2c^{40}P\) per vertex.
+The total used is at most \(c^{40}P\).
+The remaining total order is \(2(K-e-l)\).
+If \(e+l>0\) or \(u\) is odd, reserve one object of odd order and place every other object first.
+Moving the last object from one side to the other flips both parities, so we can leave both enlarged sides even.
+Greedily match their \(Z\) vertices as indicated.
+At most \(6c^{40}P+2\) original vertices per side have been used, fewer than \(P/3\) by the bounds above.
+Each remaining original side has even order and minimum degree exceeding half its order, so the augmentation argument of \secref{endpoint} gives a perfect matching.
+
+If no odd object is available, \(e=l=0\) and \eqref{eq:fd-parity} gives \(s=0\), so \(|Y|=2P\).
+If the enlarged sides are even use the same internal procedure.
+If odd, one has size at least \(P\).
+Any original vertex on the opposite side has a neighbor in the larger side since it already misses itself.
+Use this pair first, on an ordinary row.
+It has at most one endpoint in \(Z\).
+Place the even object avoiding this pair, then match internally as before.
+This resolves the cut including the case \(u=0\).
+
+\subsection{Completing the sparse parts}\label{sec:fillparts}
+
+Every row with a bad \(Y\) vertex has just one such vertex and no double.
+Complete all these rows first.
+For each required \(X_i\) there are at least \(\alpha P/2\) neighbors of that vertex there.
+Each other filled vertex costs at most \(\sigma P\) if we choose good vertices as we proceed.
+Avoid all used and reserved vertices of that part and all bad choices, costing less than \(c^{40}P\) in total by \eqref{eq:fd-few}.
+At least \((\alpha/2-r\sigma-c^{40})P>0\) choices remain.
+
+Now process the \(X_i\)'s in any order.
+The open single entries in \(X_i\), together with its color of \(F\), are as numerous as the unused vertices of \(X_i\).
+Indeed the total demand was \(K+e_i-l_i+a_i=|X_i|\).
+Connect each position to the unused vertices adjacent to all its already placed neighbors.
+A position loses at most \(2r\alpha P\) choices by \eqref{eq:fd-parts} and goodness of remaining \(Y\) entries, and the independence of the color.
+An unused vertex loses at most \(2r\alpha P\) positions since it misses at most \(2\alpha P\) vertices outside \(X_i\), each used for a vertex of degree at most \(r-1\).
+The common side size is at least \(P-c^{40}P\), after allowing for \eqref{eq:fd-parts}, doubles and the early rows.
+Each minimum degree exceeds half the side size, so Lemma~\ref{lem:hall} fills the part.
+This completes the proof for \(f\le\delta n\).
+
+\section{Balancing the assignment to regular pairs}\label{sec:prices}
+
+We now assume \(f>\delta n\), with \(\delta\) as in \eqref{eq:fd-sparse}.
+We first assign each guest vertex to a class, apart from a small number sent directly to exceptional host vertices.
+Two sorts of centers will be important.
+Some can switch classes without moving any neighbor, so they will correct small errors in class sizes.
+The others will be kept in reserve for the last matching.
+The number of classes is determined only after applying the regularity argument.
+We therefore choose all density and error parameters before that application.
+
+Put
+\begin{equation}\label{eq:fd-price}
+\begin{split}
+ g&=\frac{\delta}{10^8 r^6 (4r)!},\qquad
+ \ell=g/100,\qquad \rho=\ell/1000,\qquad d=\rho/(1000r),\\
+ t&=d/4,\quad \nu=t^{2r},\quad \gamma=\nu^4,\quad
+ \omega=\gamma\nu^{2r+4},\quad \theta=\omega^4,\quad \tau=\theta^2,\\
+ \epsilon&=2^{-\lceil\tau^{-3}\rceil},\quad m_0=\lceil10/d\rceil .
+\end{split}
+\end{equation}
+Some useful size comparisons are
+\begin{equation*}
+\epsilon\le\tau^{20},\qquad \theta,\nu\ge\tau,\qquad
+ 100r^2\gamma<\min(\rho,\nu)/100,\qquad
+ 6r^4\gamma<\delta/2 .
+\end{equation*}
+Indeed \(\log(1/\tau)\le1/\tau\), \(\tau\le d\), \(\nu\le d\), and \(\gamma=\nu^4\le d^4\).
+In particular \(\epsilon\le d^4\).
+Let \(M,N_{\rm reg}\) be given by \eqref{eq:fd-reg} with these parameters.
+We require
+\begin{equation}\label{eq:fd-size}
+n\ge\max\{N_{\rm reg},(100M/\tau)^{20}\}
+\end{equation}
+and the additional order bound in \secref{balance}.
+By \eqref{eq:fd-reg} the class size lower bound \(n/(2M)\) exceeds \(\epsilon^{-2}\), so an additive one in the load estimate for exceptional centers below is absorbed by \(\sqrt\epsilon N\).
+Partition \(H\) by \secref{regular} with classes \(V_i\), size \(N\), and reduced graph \(R\).
+By \eqref{eq:fd-host}, \eqref{eq:fd-deg},
+\begin{equation}\label{eq:fd-reduced}
+m_0\le m\le M,\quad n/(2m)\le N\le n/m,\quad
+    |[m]\setminus N_R(i)|\le(1/r+6d)m .
+\end{equation}
+In particular \((n+1)/(rn)\le 1/r+d\), so \eqref{eq:fd-reduced} absorbs the exact endpoint rounding.
+All uses of regularity will be in the original classes, even after trimming.
+The assignment constructed here will have exact class sizes, which we use to find the bijection in \secref{embed}.
+
+\subsection{Prescribed centers and their neighbors}\label{sec:centers}
+
+Every vertex in \(F\) either has degree at most \(r-2\) or has two nonadjacent neighbors.
+In the latter case its full neighborhood cannot be a clique, since the resulting \(K_r\) would be a component.
+Thus the neighbors of any such vertex can be put in at most \(r-2\) independent groups, by grouping just one nonadjacent pair if needed.
+A selected vertex will be called a center.
+Use centers at pairwise graph distance at least five, always chosen from \(F\).
+A ball of radius four has at most \(2r^4\) vertices, so there are enough for the choices below.
+The closed neighborhoods are disjoint, there are no edges between them, and no other center can be adjacent to a vertex of one of them.
+
+Put
+\begin{equation*}
+A=\lfloor\gamma n/m\rfloor,\qquad
+                    D=\lfloor\gamma n/m^2\rfloor .
+\end{equation*}
+Both are at least half their unrounded values by \eqref{eq:fd-size}.
+
+\begin{enumerate}
+\item Choose \(A\) buffer centers for each \(i\), assigned to \(i\).
+For all buffers at \(i\) choose the same ordered \((r-2)\)-clique in \(N_R(i)\), assigning their neighbor groups to successive members.
+Empty groups need no assignment.
+\item For every ordered \(i\ne j\) choose \(D\) further centers, initially assigned to \(i\), with a common ordered \((r-2)\)-clique for their groups in \(N_R(i)\cap N_R(j)\).
+Each center can later be moved alone to \(j\).
+\item For each \(i\) remove from \(V_i\) every vertex with fewer than \((d-\epsilon)N\) neighbors in any one of the chosen \emph{buffer} classes for \(i\).
+Write \(W_i\) for what remains.
+At most \(r\epsilon N\) vertices leave each class.
+The exceptional host vertices, including those left out by Lemma~\ref{lem:regular}, form a set \(E\) of size at most \(4\sqrt\epsilon\,n\).
+Choose one further center for each \(w\in E\), mapped directly to \(w\).
+Its neighbor groups use a clique of size \(r-2\) among the classes \(V_j\) in which \(w\) has at least \(dN\) neighbors.
+Require those neighbors of the center to use images in \(W_j\cap N_H(w)\), of size at least \(dN/2\).
+Call them restricted vertices.
+
+\end{enumerate}
+
+Here and below all assignments of neighbors are to classes.
+In item 3 the excluded fraction of classes is at most
+\begin{equation*}
+\frac{1/r+d}{(1-d)(1-3\sqrt\epsilon)}\le 1/r+6d
+\end{equation*}
+by \eqref{eq:fd-host}, since each excluded class costs more than \((1-d)N\) nonneighbors and \(mN\ge(1-3\sqrt\epsilon)n\).
+In all three items each successive clique choice has at least
+\begin{equation}\label{eq:fd-options}
+m\{1-(r-1)(1/r+6d)\}\ge m/(2r)
+\end{equation}
+options, even in item 2 where two neighborhoods are required in advance.
+
+We specify a load bound on these choices.
+Treat the three items separately.
+Count every chosen clique member with weight \(A,D,1\), respectively, as each clique is built.
+Before any one choice the cumulative weight sum in the corresponding item is at most \(r\gamma n,r\gamma n,4r\sqrt\epsilon\,n\), respectively.
+Take a least loaded permissible member.
+By \eqref{eq:fd-options} the final maximum in an item is at most \(2r/m\) times its total bound plus one weight.
+Each member handles at most two neighbors per center.
+The centers themselves from the first two items use at most \(A+(m-1)D\le 2\gamma n/m\) places per class.
+Thus at most \(100r^2\gamma N\) guest vertices per class are prescribed, including the centers assigned to that class.
+Of these, at most \(100r^2\sqrt\epsilon N\) are restricted.
+In total there are at most \(3r\gamma n\) prescribed vertices, including the centers mapped directly into \(E\).
+There are at most \(3\gamma n\) centers.
+Their radius-four balls exclude at most \(6r^4\gamma n<\delta n/2\) vertices, so a greedy choice in \(F\) always meets the distance requirement.
+
+Let \(I\) consist of the unprescribed vertices, \(v_0=|I|\), and let \(B_i\) be the number of places remaining in \(W_i\) after the initial prescriptions.
+Then
+\begin{equation}\label{eq:fd-demand}
+\sum B_i=v_0,\qquad
+          (1-\rho/10)/m \le B_i/v_0\le(1+\rho/10)/m .
+\end{equation}
+Indeed \(v_0\ge(1-3r\gamma)n\) and all the class losses, relative to \(n/m\), are at most \(3\sqrt\epsilon+r\epsilon+100r^2\gamma\).
+No vertex of \(I\) has a neighbor mapped directly into \(E\).
+
+\subsection{Prices and the random assignment}\label{sec:randomclasses}
+
+Fix real prices \(w_1,\ldots,w_m\), and use independent uniform priorities in \([0,1]\) on \(I\), earlier meaning smaller.
+Independently for each vertex and each class perturb its price by a uniform noise in \([-\chi,\chi]\), where
+\begin{equation*}
+\chi=\rho/(100 m^3).
+\end{equation*}
+In priority order, a vertex may use any class adjacent in \(R\) to all its previously assigned neighbors' classes, including prescribed classes.
+Choose uniformly among the \(L=\lceil\ell m\rceil\) cheapest permissible classes in its own perturbed order.
+Use independent random choices.
+At least \(m/(2r)\) classes are always permissible by \eqref{eq:fd-reduced}.
+This procedure sends each edge to an edge of \(R\) except for edges already handled by the restrictions in item 3.
+Let \(p_i(w)\) be the expected fraction of \(I\) assigned to \(i\).
+These are continuous functions of \(w\).
+Indeed, at any fixed price vector all finitely many noisy comparisons are strict almost surely, so with all random choices coupled they remain unchanged for all sufficiently small changes of the price vector.
+Quantitatively, if each price changes by at most \(u\), a comparison can flip only when its original noisy gap is at most \(2u\) in absolute value.
+Conditioning on one noise, this has probability at most \(2u/\chi\).
+A union bound over the finitely many comparisons justifies continuity of each expectation.
+
+\subsection{Cumulative demands in price order}\label{sec:cumulative}
+
+To find prices giving the right expected totals, we compare the expected number of vertices sent to each initial segment of the price order with the number of places there.
+We prove a strict inequality across every gap large enough to survive the perturbations.
+This will force a price vector with exactly the required expected totals.
+
+Order the classes by nondecreasing unperturbed prices.
+For any proper nonempty prefix \(S\) with gap greater than \(2\chi\) across its cut, put \(z=|S|/m\).
+Each noisy order puts all of \(S\) first.
+We claim
+\begin{equation}\label{eq:fd-prefix}
+\sum_{i\in S}\left(p_i(w)-B_i/v_0\right)\ge \rho/(2m).
+\end{equation}
+We prove this with constants to keep the first cut and the endpoint errors separate.
+
+Call an unprescribed vertex clean if all its neighbors are unprescribed.
+The fraction of \(I\) which is not clean is at most \(6r^2\gamma<\rho/10\).
+At least \(\delta n/2\) vertices of \(F\) have no prescribed vertex within distance three, since at most \(6r^4\gamma n\) vertices are lost.
+Among these, at least \(\delta n/4\) have degree at most \(r-2\), or at least \(\delta n/4\) have degree \(r-1\) and a nonadjacent pair of neighbors.
+Use these two alternatives throughout the argument.
+
+For a clean vertex of degree \(a'\), the number of earlier neighbors is uniform on \(\{0,\ldots,a'\}\).
+If there are \(b'\) of them, membership in \(S\) is certain whenever
+\begin{equation}\label{eq:fd-sure}
+z\ge b'(1/r+6d)+ L/m .
+\end{equation}
+Here \(L/m\le 2\ell\) and \(6rd<\rho/100\).
+For \(z\le4\ell\), the event of being earliest among itself and its neighbors gives probability at least
+\(\min(1,zm/L)/r\) at every clean vertex.
+If \(\zeta\le6r^2\gamma\) is the unclean fraction, the resulting average is at least
+\begin{equation*}
+(1-\zeta)\min(1,zm/L)/r\ge2z.
+\end{equation*}
+Here we used \(L/m\le2\ell\) and \(z\le4\ell\).
+Keeping the factor \(1-\zeta\) is important for prefixes as short as one class.
+For \(z\ge(r-1)/r+4\ell\) even an unclean vertex must use \(S\), by the same exclusion bound counting prescribed neighbors too.
+For
+\begin{equation*}
+j/r+4\ell\le z\le (j+1)/r-\rho,\qquad 0\le j\le r-2,
+\end{equation*}
+every clean vertex has probability at least \((j+1)/r\).
+All these bounds imply \eqref{eq:fd-prefix} by \eqref{eq:fd-demand}, using the lower bound on the complementary demand for the top range.
+
+It remains to consider
+\begin{equation}\label{eq:fd-cuts}
+j/r-\rho\le z\le j/r+4\ell,\qquad 1\le j<r .
+\end{equation}
+The events with fewer than \(j\) earlier neighbors give probability at least \(j/r\) at clean vertices by \eqref{eq:fd-sure}.
+If \(a'\le r-2\), they give at least \(\min(1,j/(r-1))\ge j/r+1/r^2\).
+In the first alternative this already gives an average exceeding \(j/r+10g\), after the unclean loss.
+We handle the second alternative by exhibiting extra events with exactly \(j\) earlier neighbors.
+
+\subsubsection{Cuts after the first critical fraction}\label{sec:latercut}
+
+Let \(2\le j<r\).
+
+For each of the indicated degree \(r-1\) vertices \(x\), take nonadjacent neighbors \(y,z'\).
+In the union of the three closed neighborhoods order \(y,z'\) first, then \(j-2\) other specified neighbors of \(x\), then \(x\), then the rest.
+A specified such order has probability at least \(1/(4r)!\).
+The first two class choices are independent with the same law \(\mu\), since neither vertex has an earlier neighbor.
+Conditioning here is only on priorities, which leaves their price perturbations and uniform draws independent.
+For a class \(i\) put \(D_i=[m]\setminus N_R(i)\), and let \(\pi_b=\Pr_{i\sim\mu}(b\in D_i)\).
+For the two choices the expected fraction excluded by their union is
+\begin{equation*}
+m^{-1}\sum_b(2\pi_b-\pi_b^2)
+           \le 2(1/r+6d)-(1/r+6d)^2 ,
+\end{equation*}
+by concavity and monotonicity on \([0,1]\).
+Even allowing full exclusions by the other \(j-2\) predecessors, the expected excluded fraction is at most \(j/r-3/(4r^2)\).
+Thus with probability at least \(1/(4r^2)\) it is at most \(j/r-1/(2r^2)\), since the excluded fraction is nonnegative and \(j/r\le1\).
+On that event at least \(L\) members of \(S\) are permissible by \eqref{eq:fd-cuts}, so \(x\) uses \(S\).
+
+\subsubsection{The first cut}\label{sec:firstcut}
+
+At \(j=1\) there cannot be two earlier neighbors to give us an overlap.
+Instead we change which vertex of the path makes the first choice.
+
+From each of those same degree \(r-1\) vertices, now denoted by \(y\), take an induced path \(x,y,z'\) through it.
+There are at least \(\delta n/(4r)\) distinct choices of endpoint \(x\), since it can be used by at most \(r-1\) middle vertices.
+Keep one path per such endpoint.
+These endpoints are clean.
+In the union of the three closed neighborhoods we can prescribe either of two orders, each of probability at least \(1/(4r)!\).
+
+\begin{itemize}
+\item Start with \(y,x\), so \(y\) has no earlier neighbor.
+\item Start with \(z',y,x\), so \(z'\) has no earlier neighbor and \(y\) has just \(z'\).
+
+\end{itemize}
+
+In both cases \(x\) has just \(y\) earlier among its neighbors.
+Let \(\mu\) be the unrestricted first-choice distribution.
+It is supported on \(S\), since \(|S|\ge L\), and every atom is at most \(1/L\).
+With just one earlier neighbor colored \(i\) the probability that \(x\) uses \(S\) is
+\begin{equation*}
+Q(i)=\min(1,|N_R(i)\cap S|/L).
+\end{equation*}
+If \(\mathbb E_\mu Q\ge10^{-4}\) the first order suffices.
+Otherwise set
+\(T=\{i:|N_R(i)\cap S|<L/100\}\).
+Then \(\mu(T)>0.99\).
+Every \(i\in T\) misses at most
+\begin{equation*}
+(1/r+6d)m-|S|+L/100 < 0.012 L
+\end{equation*}
+vertices outside \(S\), by \eqref{eq:fd-cuts} and \eqref{eq:fd-price}.
+Each \(b\in T\setminus S\) misses \(\mu\)-mass at least \(0.98\) inside \(T\), by the atom bound and support in \(S\).
+Count the missing incidences between \(T\cap S\) and \(T\setminus S\), weighting the endpoint \(i\) in \(S\) by \(\mu(i)\).
+This gives
+\begin{equation*}
+0.98|T\setminus S|\le\sum_{i\in S\cap T}\mu(i)
+          |(T\setminus S)\setminus N_R(i)|<0.012L,
+\end{equation*}
+so \(|T\setminus S|<0.02L\).
+In the second order, with probability greater than \(0.99\) the first choice lies in \(T\).
+Then among the \(L\) options for \(y\) fewer than \(0.01L\) belong to \(S\) and fewer than \(0.02L\) to \(T\setminus S\).
+With conditional probability at least \(0.97\) its choice therefore has \(Q\ge0.01\).
+The resulting conditional probability of success is at least \(0.99\cdot0.97\cdot0.01>10^{-4}\).
+This calculation conditions the second draw on the first.
+
+\paragraph{Combining the gains.}
+In the second alternative, for every cut in \eqref{eq:fd-cuts} the extra contribution averaged over \(I\) is thus at least
+\begin{equation*}
+\frac{\delta}{4r(4r)!}\min\{10^{-4},1/(4r^2)\}>20g .
+\end{equation*}
+It is disjoint at each benefiting vertex from the baseline event.
+Subtracting the unclean loss gives at least \(j/r+10g\) in either alternative.
+Since \(4\ell+\rho<10g\), \eqref{eq:fd-demand} proves \eqref{eq:fd-prefix}.
+
+\subsection{From expected to exact class sizes}\label{sec:balance}
+
+Write \(b_i=B_i/v_0\).
+On the unit sphere of the zero-sum price space, the price range is at least \(1/\sqrt m\).
+In the price order let \(\Delta_j\) be successive gaps.
+By summation by parts and \eqref{eq:fd-prefix},
+\begin{equation}\label{eq:fd-inward}
+w\cdot(p(w)-b)
+     =-\sum_{j<m}\Delta_j\sum_{i\le j}(p_i(w)-b_i)
+     \le-\frac{\rho}{2m}(m^{-1/2}-2m\chi)+2m\chi <0 .
+\end{equation}
+The small gaps have sum at most \(2m\chi\) and need only the trivial bound one on the absolute cumulative difference.
+For the strict sign one can even replace \(m^{-1/2}\) by \(1/m\), since \(2m\chi=\rho/(50m^2)\).
+If \(p(w)-b\) never vanished in the closed unit ball of that space, normalizing it to length one would give a continuous self-map with no fixed point by \eqref{eq:fd-inward}.
+Lemma~\ref{lem:ball} gives a contradiction.
+Fix prices with \(p(w)=b\).
+
+\paragraph{Concentration by truncation.}
+For an explicit concentration estimate, set
+\begin{equation}\label{eq:fd-trunc}
+\begin{aligned}
+ \eta&=\gamma/(20 M^2),\qquad
+ l_0=\min\{j\ge1:r^j/(j+1)!\le\eta^2/(100M)\},\\
+ n&\ge 100 M r^{2l_0+2}/\eta^2 .
+\end{aligned}
+\end{equation}
+The extra order bound here is part of the threshold.
+For each vertex, computing its choice on its radius \(l_0\) ball in \(G[I]\), retaining the prescribed boundary conditions, agrees with the full computation unless some path of length \(l_0\) from it has strictly decreasing priorities.
+Indeed only earlier neighbors can affect a choice.
+The latter event has probability at most \(r^{l_0}/(l_0+1)!\), by enumerating simple paths.
+For two vertices at distance greater than \(2l_0\) these truncated computations are independent.
+Thus for a fixed class the variance of its count divided by \(n^2\) is at most
+\begin{equation*}
+2r^{2l_0}/n +4\eta^2/(100M) .
+\end{equation*}
+The first term comes from at most \(2nr^{2l_0}\) ordered close pairs, including equal vertices. For a more distant pair, replacing the two indicators in the covariance costs at most four times the error probability.
+By Chebyshev and a union bound, the probability of any deviation at least \(\eta n\) from \(B_i\) is at most \(2/(100r^2)+4/100<1\). Fix an assignment avoiding all such deviations.
+
+Send the surplus of each class to deficit classes in any integer transportation plan.
+Each pair needs at most the surplus of its source class, less than \(\eta n\).
+By \eqref{eq:fd-size} and \eqref{eq:fd-trunc}, \(D\ge\gamma n/(2m^2)\ge10\eta n\).
+For a transfer from \(i\) to \(j\) change the class of one of the centers in item 2 of \secref{centers} from \(i\) to \(j\).
+All its neighbors were prescribed within the common neighborhood and no two centers are adjacent.
+The resulting class preimages, denoted \(X'_i\), have exactly \(|W_i|\) vertices.
+Each guest edge not incident with a center mapped to \(E\) goes across a regular pair of density at least \(d\).
+The buffer prescriptions and all restrictions are unchanged.
+
+\section{Embedding with the prescribed class sizes}\label{sec:embed}
+
+We give the embedding details because the number of regular pairs at a class can be large.
+The error tolerance in \eqref{eq:fd-price} was chosen before that number was known.
+We keep the full set of possible images of a guest vertex separate from the images still unused.
+All applications of typicality below concern at most \(3r\) tests at an individual choice.
+
+Map the exceptional centers as prescribed.
+For each remaining vertex \(x\) in \(X'_i\), its full candidate set \(C_x\) starts as \(W_i\), or the prescribed restricted subset of size at least \(dN/2\).
+Whenever another neighbor is embedded, intersect \(C_x\) with the neighborhood of its image.
+Write \(U_i\) for the unused part of \(W_i\), \(A_x=C_x\cap U_i\).
+At a step embedding \(x\), take a uniform choice from \(A_x\) among images with at least fraction \(t\) of neighbors in \emph{each} of \(C_y,A_y\) for each still unembedded neighbor \(y\) of \(x\).
+Whenever the tested sets have size at least \(\epsilon N\), fewer than \(2r\epsilon N\) choices are lost.
+In particular
+\begin{equation}\label{eq:fd-full}
+|C_x|\ge\nu N
+\end{equation}
+throughout, since the starting size is at least \(dN/2\) and there are at most \(r-1\) intersections.
+
+\subsection{The queue and deterministic lower bounds}\label{sec:schedule}
+
+First embed the neighbors of all buffer centers, one center's group of neighbors at a time, in a fixed order.
+This uses at most \(100r^2\gamma N\) vertices of any class.
+Thus \eqref{eq:fd-full} and \(|A_x|\ge \nu N/2\) hold by induction through this phase.
+The buffers themselves stay unembedded.
+
+Thereafter, following each step put every unembedded vertex with \(|A_x|<\theta N\) in a queue if it is not there yet, including buffers.
+Serve the queue before making any other choice, breaking ties by a fixed rule.
+With empty queue, if a nonbuffer remains, choose the first such vertex in a fixed order.
+Stop successfully with an empty queue when only buffers remain.
+For analysis stop prematurely on the first insertion bringing the number of distinct vertices ever queued in some class to \(\lceil\tau N\rceil\), processing simultaneous insertions in a fixed order.
+All probability estimates below include prefixes up to this stopping rule.
+
+For any queued vertex, the step that caused its entry began with at least \(\theta N\) available choices.
+From that time to service or stopping, at most \(r-1\) intersections occur, each retaining fraction at least \(t\), and at most \(1+\lceil\tau N\rceil\) choices are lost to usage of that class, since all subsequent steps while waiting serve queued vertices.
+Hence the size stays at least
+\begin{equation}\label{eq:fd-queue}
+\theta t^r N-1-\lceil\tau N\rceil
+                         \ge \theta\nu N/2 .
+\end{equation}
+The inequality uses \(t^r=\sqrt\nu\), \(\tau=\theta^2\) and \eqref{eq:fd-size}, with room for the two rounding losses.
+This verifies inductively the typicality assumptions for the selection rule, since \(2r\epsilon<\theta\nu/4\) by \eqref{eq:fd-price}.
+In both phases there are at least \(\theta\nu N/4\) eligible images at each step.
+Also, at every prefix, even at premature stopping,
+\begin{equation}\label{eq:fd-left}
+|U_i|\ge A-\lceil\tau N\rceil
+                                       \ge \gamma N/3
+\end{equation}
+because only queued buffer centers can have been embedded.
+
+\subsection{Many buffers for each host vertex}\label{sec:buffer}
+
+Fix \(i\) and \(w\in W_i\).
+During the first phase, for any one buffer \(x\) at \(i\), conditional on the preceding blocks, the probability that \(w\in C_x\) after its neighbors are embedded is at least \(\nu^r\).
+We use the full set \(C_x\), regardless of whether \(w\) has been used.
+This lets us make the estimate before we know which vertices will be left over.
+Before this block, no neighbor of \(x\) has an embedded neighbor, by the center distances, and none is restricted.
+In each of their classes \(w\) has at least \((d-\epsilon-r\epsilon)N\ge dN/2\) neighbors in the trimmed set by item 3 of \secref{centers}.
+During this block ask each chosen image to belong to \(N_H(w)\) and to be typical also into the intersections with \(N_H(w)\) of the full candidate sets for its still unembedded neighbors in the block.
+On previous successes these intersections have size at least \((d/2)t^{r-1}N\) or larger at every relevant step.
+The usage bound and at most \(3r\epsilon N\) lost choices leave at least \(\nu N\) choices meeting all requests.
+Thus each requested step has conditional probability at least \(\nu\).
+The empty block succeeds automatically.
+
+The conditional lower-tail estimate of \secref{probability} and a union bound give, with failure probability at most
+\begin{equation*}
+n\exp(-\nu^{2r} A/8),
+\end{equation*}
+at least \(\nu^r A/2\) such buffers for every \(i,w\).
+In applying the estimate to the blocks for one class one may reveal all intervening choices before each such block.
+Buffer full sets do not change after the first phase until service.
+
+\subsection{Counting distinct witnesses over the whole process}\label{sec:witness}
+
+Fix a class \(i\) and \(T\subseteq W_i\) with \(|T|\ge\omega N\).
+Count \emph{distinct} vertices \(x\in X'_i\) for which, at some time while still unembedded, we have
+\begin{equation}\label{eq:fd-missed}
+|C_x\cap T|<t^r |T|.
+\end{equation}
+We show that with probability at least \(1-me^{-N}\) this count is below \(\tau N/2\) simultaneously for every \(i,T\).
+A vertex is counted even if its only failure was at a much earlier time.
+This distinction allows us to use the eventual set of unused vertices in the test at each earlier queue entry.
+
+Restricted vertices account for at most \(100r^2\sqrt\epsilon N<\tau N/8\).
+An unrestricted vertex satisfying \eqref{eq:fd-missed} had some earlier neighbor whose embedding retained less than fraction \(t\) in the then current \(C_x\cap T\), at a time when the latter had size at least \(t^r |T|\).
+Take the first such step.
+For specified \(x\) and neighbor \(y\), the conditional probability of this failure at the step for \(y\), provided \(x\) is still pending and the size holds, is at most
+\begin{equation}\label{eq:fd-prob}
+p_* =4\epsilon/(\theta\nu)
+\end{equation}
+by regularity and \eqref{eq:fd-queue}, since \(t^r|T|\ge t^r\omega N\ge\epsilon N\).
+If the asserted bound on distinct vertices fails, greedily take
+\(b_*=\lfloor\tau N/(4r^2)\rfloor\) unrestricted vertices with disjoint open neighborhoods from the union of the offenders over all times.
+Each choice excludes at most \(1+(r-1)^2\) candidates, and there are at least \(3\tau N/8\) unrestricted offenders if the assertion fails.
+Specify one offending neighbor per chosen vertex.
+For fixed specifications the probability of all witnesses is at most \(p_*^{b_*}\).
+Indeed the witness steps are distinct, and just before the next such step its identity is decided by the history.
+If the process stops before a required step, the event fails.
+Iterated conditioning on the next witness step gives the product, without fixing a permutation of these steps.
+Equivalently, after \(j\) successful witnesses, partition continuations by the time and identity of the next designated step.
+Each part is determined before its image is drawn, and the conditional chance of the required failure there is at most \(p_*\).
+The total probability of these parts is at most one, even when the step never occurs.
+Induction gives the asserted product.
+
+There are at most \(2^N\) choices each for \(T\) and the vertex subset, and at most \(r^{b_*}\) specifications.
+Thus the failure probability is at most
+\begin{equation*}
+m4^N(r p_*)^{b_*}\le m e^{-N}.
+\end{equation*}
+For the last inequality use \(b_*\ge\tau N/(8r^2)\) and
+\(\log(1/(r p_*))\ge\tau^{-3}/3\), from \eqref{eq:fd-price}--\eqref{eq:fd-size}. Indeed \(\log(4r/(\theta\nu))\le4r+2/\tau<\tau^{-3}/6\), so the logarithm of \(4^N(rp_*)^{b_*}\) is at most \(N(\log 4-1/(24r^2\tau^2))\le-N\).
+Both this bound and that in \secref{buffer} are less than \(1/4\), since \(N\ge n/(2M),\ A\ge\gamma n/(2M)\) and \(n^{1/2}\ge(100M/\tau)^{10}\).
+Fix a realization satisfying both conclusions.
+
+\subsection{Excluding early stopping and matching the buffers}\label{sec:finalmatch}
+
+At a premature stop take \(T=U_i\) for a class reaching the queue threshold.
+By \eqref{eq:fd-left} it has size at least \(\omega N\).
+This set was unused throughout.
+At entry each vertex ever queued in that class therefore had \(|C_x\cap T|<\theta N<t^r|T|\).
+This contradicts the distinct-vertex bound.
+Hence the process stops successfully.
+
+For each \(i\) the remaining buffers and unused vertices have equal size.
+Join a buffer to its available images.
+Each buffer has at least \(\theta N\) neighbors, and each unused vertex has at least \(\nu^r A/2-\lceil\tau N\rceil\ge\omega N\) neighbors by \secref{buffer}.
+Suppose a set \(S\) of the remaining buffers \(L_i\) violates Hall's inequality.
+Then \(|S|>\theta N\).
+The complement \(T=U_i\setminus N(S)\) is nonempty, and all the neighbors of any one of its vertices belong to \(L_i\setminus S\).
+Thus \(|T|>|L_i\setminus S|\ge\omega N\).
+Every \(x\in S\) has \(C_x\cap T=\varnothing\), contradicting \secref{witness} since \(|S|>\tau N/2\).
+By Lemma~\ref{lem:hall} we can match in each class independently.
+Buffers are pairwise nonadjacent, so all required edges are present.
+This finishes the case \(f>\delta n\).
+
+\subsection{The order threshold}\label{sec:threshold}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:fixed}]
+For \(a=1\) we have proved the assertion with \(n_*(1)=1\).
+For \(a\ge2\), put \(r=a+1\).
+First evaluate \eqref{eq:fd-reg} at the parameters of \secref{smallgraph} to obtain \(M_s,N_s\).
+Next compute \eqref{eq:fd-sparse} and \eqref{eq:fd-price}, and evaluate \eqref{eq:fd-reg} a second time with these new parameters to obtain \(M,N_{\rm reg}\).
+Finally compute \(\eta,l_0\) in \eqref{eq:fd-trunc}.
+Take
+\begin{equation}\label{eq:fd-threshold}
+n_*(a)=\left\lceil\max\left\{
+  r\big(2+\max(c_r^{-200},4N_s)\big),\
+  N_{\rm reg},\ (100M/\tau)^{20},\
+  \frac{100 M r^{2l_0+2}}{\eta^2}
+                  \right\}\right\rceil .
+\end{equation}
+The recursion is finite because the factorial in \eqref{eq:fd-trunc} eventually dominates the exponential.
+The first term ensures that \(P=\lfloor(n+1)/r\rfloor\ge\max(c_r^{-200},4N_s)\).
+The others give \eqref{eq:fd-size} and \eqref{eq:fd-trunc}.
+For \(f\le\delta n\), \secref{few} constructs the embedding.
+For \(f>\delta n\), \secref{prices} supplies the exact class sizes and \secref{finalmatch} completes the embedding.
+At equality \(n=(a+1)(b+1)-1\) we have \(P=b+1\) and \(s=-1\), already included in both cases.
+\end{proof}
+
+\section{Scope of the finite checks}\label{sec:verification}
+
+The accompanying program uses integer and rational arithmetic.
+It checks finite constructions and selected algebraic estimates.
+The general packing arguments, including the existence of the colorings, the probability estimates and the limiting arguments, are analytic.
+
+\subsection{Large degree bounds}
+
+The first group of tests checks finite graph identities, array packings, loss bounds, exact deletion kernels
 and multi-step laws, conditional single-step distances, mixed integer counts, signed transfers and some
 exponent inequalities.
 For ten polynomial inequalities it also checks nonnegativity of all mixed forward differences at the
@@ -1817,12 +2685,35 @@ origin in \(d-2,P-16d\) through degree three, with positive constant term.
 These suffice since the displayed expressions are polynomials of degree at most three in each variable and
 the products of the two binomial bases are nonnegative on the integer quadrant.
 For large symbolic sizes it uses integer inequalities rather than materializing arrays.
-It does not certify the general probability estimates or the theorem.
-In particular the existence of the constrained colorings, the extension of a partial packing and the limiting argument are analytic.
 The full dyadic grids are built for \(m=4,5\), whereas the symbolic checks extend to \(m=100\).
 The exhaustive subset check concerns the block \(P=10,d=2\).
 The marginal calculations use rational arithmetic and include full deletion paths in 32 divisible instances.
 The signed-transfer examples test the cut criterion for the generated profiles only.
+
+\subsection{One fixed degree bound}
+
+For 24 scalar inequalities the program clears powers of \(r\), substitutes \(r=3+x\) and verifies positivity by checking the coefficients and the constant term.
+The multi-affine row identities are determined by their values on the Boolean cube.
+For the parity decision, the numbers \(e,l\) each range over zero, a positive odd value and a positive even value.
+The checks use all three signs of \(s\) and both side parities.
+
+The program checks every remainder for \(2\le r\le128\) at six values of \(P\).
+It tests the row counts at \(P=83\) for \(3\le r\le8\), \(0\le h_0\le2\) and \(-2\le |X_i|-P\le2\), up to permutations within a class size.
+It constructs 1,460 example packings, of which 99 attain equality at the actual maximum degrees.
+The sparse parts in these examples have complete cross pairs.
+The argument of \secref{fillparts} allows missing edges.
+
+For \((r,m)=(3,6),(3,9),(4,8),(5,10)\) the program enumerates the patterns of nonedges incident to the first \(m/r\) classes under the exact nonneighbor bound.
+It tests the two path orders and the formula for the union of exclusions with a strict price order and no noise.
+The continuity, truncation and queue arguments are proved in Sections~\ref{sec:prices}--\ref{sec:embed}.
+
+The small graph search covers all admissible positive degree bounds through order ten, all pairs with both bounds at least two through order twelve, and \((2,2)\) through order fifteen.
+Each graph extends to an edge-maximal graph under its degree bound.
+Its deficient vertices form a clique.
+Listing those vertices first, the search gives consecutive names to newly encountered neighbors, since unseen vertices have identical exposed incidences.
+An independent recursion counts labeled graphs by residual degree sequences.
+The program checks each permutation and each mapped edge.
+The 304,393 graph pairs tested include repeated isomorphism types.
 
 \appendix
 
@@ -1841,11 +2732,6 @@ For sufficiently large \(\min(a,b)\), depending only on the indicated fixed posi
 \item \(\Omega=\min\{\min_x w_A(x)+W_B,\min_y w_B(y)+W_A\}\ge\rho\) and \(\lambda_{\rm prod}\le1+\delta(\rho)\), for some \(\delta(\rho)>0\).
 \end{enumerate}
 \end{proposition}
-
-The range in (ii) also follows from the two triangle stability statements of Davis~\cite[Section~5 and the main theorem]{Davis}.
-Indeed, either both means are at least \(\rho/2\), or a mean below \(\rho/2\) forces minimum defect at least \(\rho/2\) on the other side.
-Take the smaller product gain and larger degree threshold in those statements.
-We include the argument below to give all the inputs to Theorem~\ref{thm:main} within this paper.
 
 The gain in (ii) comes from two placed neighbors of a vertex ruling out the same destination.
 First we produce many such coincidences.
@@ -1927,7 +2813,7 @@ In particular for \(c/3\le s\le1-c/3\) and \(s+t\ge1\),
 \begin{equation}
                    e_U(S,T)\ge (c^2/20)m^2.                 \label{eq:a1}
 \end{equation}
-A Hall violation in \(F\) would give an empty rectangle with \(s+t>1\).
+A violation of Lemma~\ref{lem:hall} in \(F\) would give an empty rectangle with \(s+t>1\).
 Both sets are nonempty.
 The column minimum degree gives \(s\le1-c+\eta\), and the row minimum degree gives \(t\le1-c\), hence \(s>c\).
 This contradicts \eqref{eq:a1}.
@@ -2737,95 +3623,126 @@ These checks give \eqref{eq:b6}.
 
 \section{Absorption and the matching exception}\label{sec:tilings}
 
-\subsection{A dense clique tiling lemma}\label{sec:absorbers}
+\subsection{A clique tiling lemma with explicit tolerances}\label{sec:absorbers}
 
-For the small class sizes in \secref{rounding}, it suffices to tile a dense graph without load constraints.
-We give the short independent argument here.
-The constrained tiling in \secref{exact} uses the same absorbing blocks, with its own marginal law in place of the fractional argument below.
+Both degree ranges require a tiling result for dense graphs of order close to \(hP\).
+For the large-degree argument, only the conclusion for a fixed size of clique and fixed density gap matters.
+For \secref{residual} we keep the tolerance explicit.
+The constrained tiling in \secref{exact} uses the same absorbing blocks and a different distribution for deleting cliques.
 
 \begin{lemma}\label{lem:dense}
-Let \(J\) be a graph and \(P\) a large integer.
-Count a vertex itself among its nonneighbors.
-Suppose each vertex has at most \(P\) nonneighbors, and every set of at least \((1-\beta)P\) vertices
-contains at least \(\beta P^2\) edges for some fixed \(0<\beta<1/100\).
-Fix \(h\ge3\).
-If \(|J|=hP+o(P)\) is divisible by \(h\), then \(J\) has a \(K_h\)-factor.
-Equivalently, there is a sufficiently small constant tolerance in the ratio \(|J|/P\) for the same conclusion. \end{lemma}
+Fix an integer \(r\ge3\) and put \(C=10^6r^6\).
+Let \(2\le h\le r,\ 0<\beta\le 1/C,\ c=(\beta/C)^{10r^2}\), and \(P\ge c^{-200}\).
+Suppose \(J\) has order \(v\) divisible by \(h\), \(|v-hP|\le c^{10}P\), at most \(P\) nonneighbors per vertex, and
+\begin{equation}\label{eq:fd-dense}
+|S|\ge(1-\beta)P\quad\Longrightarrow\quad e_J(S)\ge\beta P^2 .
+\end{equation}
+If \(h\ge3\), there is a \(K_h\)-factor.
+For \(h=2\), either there is a perfect matching or the graph splits into two odd sets with no edge between them, each of size between \(v-P+1\) and \(P-1\).
+\end{lemma}
+
+Here nonneighbors include the vertex itself, and a \(K_h\)-factor is a partition into \(h\)-cliques.
+In particular, for fixed \(h\ge2\), fixed \(\beta>0\) and order \(hP+o(P)\) divisible by \(h\), the conclusions hold for large \(P\) under the same nonneighbor and edge conditions.
+Indeed, take \(r=\max(3,h)\) and decrease \(\beta\) to \(1/C\) if necessary, which preserves \eqref{eq:fd-dense}.
+
 \begin{proof}
-We prove the sequential formulation, from which the tolerance follows by contradiction.
+\emph{The case of pairs.}
+Suppose \(h=2\) and a perfect matching fails.
+Enlarge \(J\) on the same vertex set to an edge-maximal graph without a perfect matching.
+Let \(U\) be the universal vertices, \(u=|U|\).
+Each component outside \(U\) is a clique.
+Otherwise take an induced path \(a,b,d\) there and a nonneighbor \(z\ne b\) of \(b\).
+Adding \(ad\) or \(bz\) separately gives two perfect matchings using those edges.
+In their alternating union the added edges must be on one cycle, since on different cycles one can avoid both.
+Removing them leaves two even-length paths joining the two endpoint pairs across to one another.
+Match \(b\) to the endpoint in \(\{a,d\}\) on the other path, and pair along the remaining paths.
+This is again a contradiction.
 
-First construct absorbers.
-For an ordered \(h\)-tuple of distinct vertices \(x_i\), choose a disjoint ordered clique \(w_1,\ldots,w_h\).
-For each \(i\), choose a disjoint ordered \((h-1)\)-clique \(L_i\) in the common neighborhood of
-\(x_i,w_i\), avoiding all previously chosen vertices and targets.
-There are at least \(cP^{h^2}\) ordered choices of the combined block for a constant \(c>0\).
-Indeed the first clique is greedy.
-For each \(L_i\), after \(h-3\) greedy choices there remain at least \(|J|-(h-1)P-O_h(1)\) choices for the
-last edge's endpoints and hence at least \(\beta P^2\) edges for large \(P\).
-The block tiles either alone, with \(w_i\) added to \(L_i\), or together with the targets, using the \(w\)-clique separately.
-
-Sample \(\lfloor uP\rfloor\) independent uniform ordered distinct-vertex blocks of size \(h^2\).
-The probability of being an absorber for each specified tuple is at least a fixed \(c'>0\).
-With probability tending to one every tuple has at least \(c'uP/3\) suitable blocks by the exponential
-bound for independent bits and a union bound over \(O(P^h)\) tuples.
-The expected number of intersecting pairs is \(O_h(u^2P)\).
-By Markov, for fixed sufficiently small \(u\), there is a choice with fewer than \(c'uP/6\) intersections and the asserted simultaneous lower bound.
-Delete one block per intersection and all blocks without the internal tiling.
-The resulting disjoint family can absorb any disjoint leftover of size at most \(\zeta P\) divisible by
-\(h\), by assigning its tuples greedily, where \(0<\zeta<c'u/10\).
-We take \(u\) small also in terms of the tolerances below.
-
-We next explain how to find an almost spanning tiling \emph{after} the removal of the blocks.
-Keep a polynomial-sized collection of sets containing all independent sets, in the sense that each independent set lies in one of them.
-Start with all vertices of the original \(J\).
-While at least \((1-\beta)P\) remain, inspect a maximum-degree vertex of the remaining graph, breaking ties by a fixed order.
-If it belongs to the independent set, record it and delete it and all its neighbors.
-Otherwise just delete it.
-Each recording removes \(\Omega_{\beta,h}(P)\) vertices by edge density.
-The recorded list has bounded length and determines the entire process, by running the rule with membership given by this list.
-The final remaining set together with the list is a container of size at most \((1-\beta)P+O_{\beta,h}(1)\).
-Taking all possible lists gives the required collection.
-
-We use the following fractional assertion.
-In a graph of order \(hr\), assume every vertex has at most \((1+\xi)r\) nonneighbors and no independent
-set has size greater than \((1-b)r\), where \(b=\beta/3\) and \(0<\xi<b/(100h^2)\).
-For large \(r\) there is a probability law on \(h\)-cliques with inclusion probability \(1/r\) at every vertex.
-
-To prove this, order the vertices by any decreasing real weights.
-The greedy clique taking the first available vertex at each step has its \(i\)-th rank at most \(1+(i-1)(1+\xi)r\).
-For \(1\le j<h\) make a variant.
-After the first \(j-1\) choices take an edge from the first \(\lfloor(j-b/2)r\rfloor\) positions among vertices of the original order still available there.
-Such an edge exists since more than \((1-b)r\) of the prefix remain.
-Resume greedy selection, which has the original rank upper bound at every other step.
-Choose
+There must be at least \(u+2\) odd components outside \(U\), by parity and the option of pairing one vertex of each odd component into \(U\).
+Representatives are independent in \(J\), so \(u+2<(1-\beta)P\).
+Each component has size at least \(v-P-u+1\).
+For \(1\le u\le (1-\beta)P-2\) the concave quadratic
 \begin{equation*}
-                   p=b/(8h),\qquad\text{so that }\xi<p/(10h)
+(u+2)(v-P-u+1)-(v-u)
 \end{equation*}
-and give each variant probability \(p\).
-Use the ordinary greedy clique for the rest.
-The expected number taken from each prefix of size \(d\) is at least \(d/r\).
-For details write \(d=jr+v\), \(0\le v<r\), \(0\le j<h\).
-If \(v<1+j\xi r\) and \(j>0\), all variants take at least \(j\) from the prefix and variant \(j\) takes at least \(j+1\), giving the claim.
-For \(j=0\) this range contains only the empty prefix.
-Otherwise the greedy guarantee gives \(j+1\), except possibly for variant \(j+1\) if it exists.
-That loss is at most \(p\) in expectation and can only occur before the prefix of length \(\lfloor(j+1-b/2)r\rfloor\), when there is room for it.
-The full prefix is automatic.
-Summation by parts gives a clique of weight at least the total weight divided by \(r\).
-Since this holds for every real weight vector, the constant vector \(1/r\) belongs to the convex hull of the clique incidence vectors.
-Indeed otherwise the direction from its nearest point in the convex hull to the vector strictly separates them.
-This proves the fractional assertion with the indicated \(\xi\).
+is positive at both endpoints, hence throughout.
+At the first endpoint it is \(2v-3P+1\), and at the second the first product is at least \((1-\beta)P(\beta-c^{10})P\).
+Thus \(u=0\), and there are exactly two components in the enlargement by the size bound.
+The asserted cut exists in the original graph.
 
-After deleting the absorbing family, the nonneighbor sets and the containers meet the remaining graph in
-fractions at most \((1+\xi/2)/h\) and \((1-2b)/h\), respectively, by taking \(u\) sufficiently small.
-While more than \(\zeta P\) vertices remain, delete an \(h\)-clique with the fractional law on the current graph.
-Stop early if one of the fractions exceeds \((1+\xi)/h\) or \((1-b)/h\), respectively.
-Up to this stop the hypotheses hold, since every current independent set lies in an original container.
-Each tracked fraction is a martingale, as every remaining vertex has equal deletion probability.
-Its increments have size \(O_{h,\zeta}(1/P)\).
-The bounded-increment estimate recalled in \secref{simult}, applied with stopping, makes a crossing at any
-given set exponentially unlikely in \(P\). A union bound over the polynomial collection suffices.
-We have an outcome with no early stop, and the leftover is absorbed.
-This proves the lemma.
+\emph{Absorbing blocks for \(h\ge3\).}
+
+For any ordered \(h\)-tuple of distinct targets \(x_i\), choose disjointly and away from it an ordered \(h\)-clique \(w_1,\ldots,w_h\), then an ordered \((h-1)\)-clique \(D_i\) in \(N(x_i)\cap N(w_i)\) for each \(i\).
+These \(h^2\) vertices tile alone by \(w_i D_i\), or together with the tuple by \(x_i D_i\) and the \(w\)-clique.
+For the \(w\)'s and the first \(h-3\) choices of each \(D_i\) there are at least \(P/2\) choices at each step.
+For the last edge of each \(D_i\) at least \(v-(h-1)P-2r^2\ge (1-\beta)P\) candidates remain and \eqref{eq:fd-dense} applies.
+For a uniformly random ordered block of \(h^2\) distinct vertices, the \(h^2-2h\) single choices cost a factor at most \(4r\) each.
+For each of the \(h\) oriented edges there are at least \(2\beta P^2\) choices.
+Thus the probability of success is at least
+\begin{equation*}
+(4r)^{-(h^2-2h)}\left(\frac{2\beta}{(2r)^2}\right)^h
+       =(4r)^{-h^2}(8\beta)^h\ge c.
+\end{equation*}
+
+Sample \(\lfloor c^4 P\rfloor\) independent blocks.
+With probability greater than \(3/4\) every tuple has at least \(c^5P/4\) suitable blocks, by the bound in \secref{probability} and a union bound of at most \((2rP)^r\exp(-c^6P/32)\).
+The expected number of intersecting pairs is at most \(r^4 c^8 P\), so we can also require fewer than \(c^5P/8\) such pairs.
+Delete one block per intersection and discard blocks lacking the internal tiling.
+The disjoint family covers at most \(r^2 c^4 P\) vertices and can absorb any leftover of size at most \(c^6P\) divisible by \(h\), disjoint from it, by assigning successive \(h\)-tuples distinct suitable blocks.
+
+\emph{A distribution with equal inclusion probabilities.}
+
+Write \(b_0=\beta/3,\ \xi=b_0/(1000r^2)\).
+For integer \(R_0\), on \(hR_0\) vertices with at most \((1+\xi)R_0\) nonneighbors per vertex and independence number at most \((1-b_0)R_0\), where \(R_0\ge c^6P/(2r)\), there is a probability distribution on \(h\)-cliques giving each vertex inclusion probability \(1/R_0\).
+
+Order vertices by decreasing arbitrary real weight.
+Greedy clique selection takes its \(i\)-th vertex within rank \(1+(i-1)(1+\xi)R_0\).
+In variant \(j\), \(1\le j<h\), after \(j-1\) greedy choices take an edge available inside the prefix of length \(\lfloor(j-b_0/2)R_0\rfloor\).
+This is possible since at least \((1-b_0/2-(j-1)\xi)R_0-1>(1-b_0)R_0\) of that prefix remain available.
+Resume greedy selection.
+Give each variant probability \(p=b_0/(8h)\), using ordinary greedy otherwise.
+In every nonfull prefix of size \(D=jR_0+w,\ 0\le j<h,\ 0\le w<R_0\), the expected count is at least \(D/R_0\).
+Indeed, if \(w<1+j\xi R_0\) and \(j>0\), every choice gives at least \(j\) and variant \(j\) gives one extra, with \(p\ge1/R_0+j\xi\).
+For \(j=0\) this range is empty except for \(D=0\).
+Otherwise choices give at least \(j+1\), with the possible exception of variant \(j+1\) when it exists, losing at most one and only before its edge prefix.
+There \(w/R_0<1-b_0/2\).
+The full prefix is automatic.
+Here \(1/R_0\le2rc^{194}\), and in the exceptional range the expected loss \(p\) is less than \(b_0/2\).
+Summing the successive weight gaps gives a clique of weight at least the weight sum divided by \(R_0\).
+The final term cancels even for negative weights since the two total masses are \(h\).
+This yields one distribution valid for all vertices.
+Indeed let \(z\) have every coordinate \(1/R_0\), and let \(u\) be its nearest point in the convex hull of clique incidence vectors.
+For any point \(v\) of that hull, minimizing squared distance on the segment from \(u\) to \(v\) gives \((z-u)\cdot(v-u)\le0\).
+If \(z\ne u\), the score vector \(z-u\) therefore gives every clique a strictly smaller score than \(z\), a contradiction.
+This proves the distribution claim.
+
+\emph{Deletion and absorption.}
+To preserve the independence bound during deletion we track a fixed family of sets.
+Starting with \(J\), for a given independent set inspect a maximum-degree vertex of the current induced graph, with fixed tie breaks, while at least \((1-\beta)P\) vertices remain.
+If it belongs to the independent set, record it and delete its closed neighborhood.
+Otherwise delete it alone.
+A recording removes at least \(\beta P/r\) vertices by \eqref{eq:fd-dense}.
+The recorded list of length at most \(2r^2/\beta\) determines the process.
+Its union with the final remaining set contains the independent set.
+This produces at most \((2rP)^{4r^2/\beta}\) containers of size at most \((1-\beta)P+2r^2/\beta\).
+
+Remove the absorbing family.
+The fractions occupied by original nonneighbor sets and by containers in the current graph are respectively at most \((1+\xi/2)/h\) and \((1-2b_0)/h\), by the size bounds.
+While more than \(c^6P\) vertices remain, stop if either fraction bound with \(\xi,b_0\) in place of \(\xi/2,2b_0\) fails.
+Otherwise remove an \(h\)-clique with the distribution just proved, using the current order divided by \(h\) for \(R_0\).
+At each such step the independence bound follows since every remaining independent set is contained in an original container.
+Each fraction is a martingale up to stopping since every vertex has the same deletion probability.
+The increments are bounded by \(4r/(c^6P)\) over at most \(2rP\) steps.
+A premature stop requires a change of at least \(\xi/(2r)\) in one of the fractions.
+Freeze the fractions on stopping.
+By \secref{probability} the probability of any premature failure is at most
+\begin{equation*}
+2(2rP)^{4r^2/\beta+2}
+                  \exp\{-\xi^2 c^{12}P/(1000r^5)\}<1 .
+\end{equation*}
+For example \(\log(2rP)\le\sqrt P\) and \(P^{1/2}\ge c^{-100}\) suffice.
+Hence a choice exists leaving at most \(c^6P\) vertices.
+Their number is divisible by \(h\), so the reserved blocks absorb all of them.
 \end{proof}
 
 \subsection{Nonedge density and the exception for pairs}\label{sec:pairs}
@@ -2834,36 +3751,14 @@ Let \(G\) be any graph with degree bound \(P-1\) and local defect at least \(\rh
 The closed nonneighbor bound is \(P\).
 We justify the density condition of \secref{absorbers}.
 Choose \(\beta=\rho/1000\).
-In a subset of size \(m=\lceil(1-\beta)P\rceil\) spanning fewer than \(\beta P^2\) edges of \(J\), a vertex has at most \(3\beta P\) neighbors there in \(J\).
+In a subset of size \(m=\lceil(1-\beta)P\rceil\) spanning fewer than \(\beta P^2\) edges of \(J\), some vertex has at most \(3\beta P\) neighbors there in \(J\).
 In \(G\) its neighborhood therefore spans at least \(\binom{m-1-\lfloor3\beta P\rfloor}{2}-\beta P^2\) edges, contradicting the defect bound for large \(P\).
 Larger sets follow by restriction.
 
-Let \(h=2\).
-We include the elementary matching argument.
-On even order \(N=2P+o(P)\) after the greedy removals, the minimum degree is at least \(N-P\).
-If a perfect matching fails, enlarge this graph maximally without one.
-In the enlarged graph let \(U\) be the set of universal vertices.
-Outside \(U\) each component is complete.
-Indeed otherwise there is an induced path \(a,b,c\) there with \(ac\) absent.
-Choose a nonneighbor \(d'\) of \(b\).
-Adding either \(ac\) or \(bd'\) yields a perfect matching using the added edge.
-In their alternating union the two added edges must lie on a single cycle, or we can use the matching avoiding each on its own cycle.
-Deleting both edges on the single cycle leaves two even-length paths, each between one of \(a,c\) and one of \(b,d'\).
-Join \(b\) to the endpoint in \(\{a,c\}\) of the other path and pair the remaining vertices along the paths.
-This again gives a perfect matching without added edges.
-
-Writing \(u=|U|\), there must thus be at least \(u+2\) odd components outside \(U\), since otherwise their
-odd vertices can be paired to \(U\) and parity completes the matching.
-Representatives are independent in the original graph, so \(u+2\le(1-\beta)P\).
-Each component has size at least \(N-P-u+1\).
-For \(u\ge1\) this contradicts
-\begin{equation*}
-                      (u+2)(N-P-u+1)\le N-u .
-\end{equation*}
-Indeed the left side minus the right is concave in \(u\) and positive at \(1\) and \((1-\beta)P-2\) for sufficiently large \(P\).
-Thus \(u=0\), and the graph before enlargement has no edges across a partition into two odd sets \(E,F\)
-of sizes \((1+o(1))P+O(1)\) each, using the minimum size to exclude a third component.
-Within either set every vertex misses \(o(P)\) others.
+For \(h=2\) suppose the density hypothesis holds on the remaining vertices, with a fixed positive parameter, and let the even order after any greedy removals be \(N=2P+o(P)\).
+If a perfect matching fails, Lemma~\ref{lem:dense} gives a partition into two odd sets \(E,F\)
+with no edges across and each of size \((1+o(1))P\).
+As the opposite side already consists of nonneighbors, each vertex misses only \(o(P)\) vertices on its own side.
 
 If singletons were removed, restore one of them.
 It has a neighbor in one of \(E,F\), say \(E\), by the nonneighbor bound applied to their union.
@@ -3409,6 +4304,134 @@ The total loss is \(o(m)N(I-\{x\})\) by \secref{certs}.
 This proves the extension claim.
 Combining two placements costs at most twice the prescribed tolerance.
 
+\section{Elementary tools used in the proof}\label{sec:classical}
+
+We give the probability estimates and three classical arguments used in the proof.
+The parameters in this appendix are local.
+
+\subsection{Probability estimates}\label{sec:probability}
+
+For \(X\ge0\), taking expectations in \(X\ge z\mathbf1_{\{X\ge z\}}\) gives Markov's bound for \(z>0\).
+Applied to a squared deviation it gives Chebyshev's bound.
+If the increments \(X_j\) of a martingale satisfy \(|X_j|\le d_j\) for deterministic \(d_j\), then
+\[
+ \Pr\left(\max_{k\le m}\sum_{j\le k}X_j\ge z\right)
+           \le\exp\left(-\frac{z^2}{2\sum_{j\le m}d_j^2}\right)
+\]
+whenever the denominator is positive.
+Indeed, stop at the first crossing and put subsequent increments equal to zero.
+Conditional on the past, convexity bounds the exponential moment at \(t>0\) by
+\(\cosh(td_j)\le\exp(t^2d_j^2/2)\), the last inequality following term by term.
+Iterate, apply Markov's bound to the exponential, and set \(t=z/\sum d_j^2\).
+Negating the increments gives the lower tail.
+In particular, for indicators with conditional means at least \(p_j\) we can bound a shortfall from \(\sum p_j\) by taking \(d_j=1\) after centering at the actual conditional means.
+
+For functions of independent choices we expose the choices successively and take conditional expectations.
+If changing choice \(j\) changes the function by at most \(d_j\), coupling the remaining choices identically bounds the corresponding increment by \(d_j\).
+For sampling without replacement, interchanging two possible next images couples the two completions, so a bound on the change under that interchange suffices.
+
+\subsection{Equitable coloring}\label{sec:equitable}
+
+\begin{lemma}[Hajnal--Szemerédi]\label{lem:equitable}
+If \(\Delta(J)<k\), then \(J\) admits a proper \(k\)-coloring in which the class sizes differ by at most one.
+Empty classes are allowed.
+\end{lemma}
+\begin{proof}
+We follow the cut argument of DeBiasio.
+It suffices to prove the result for order \(km\).
+Indeed, we may add a disjoint clique on fewer than \(k\) vertices to reach a multiple of \(k\).
+Its vertices then occupy distinct classes, so removing it preserves equity.
+
+Induct on \(k\). The cases \(k=1\) and \(m\le1\) are immediate.
+Among partitions into two nonempty sets \(A,B\), maximize
+\[
+                 m e_J(A,B)-|A||B|.
+\]
+For a side \(C\) and an independent set \(\varnothing\ne I\subsetneq C\) with
+\(d_{J[C]}(v)\ge d\) for all \(v\in I\), moving \(I\) to the other side gains at least
+\(|I|(2d-k+1)\) crossing edges.
+The product of the side sizes changes by \(|I|(2|C|-km-|I|)\).
+Maximality gives
+\begin{equation}\label{eq:cutclass}
+       |I|\le 2(|C|-md)-m.
+\end{equation}
+In particular, if \(|C|=am+x\) with \(0\le x<m\), applying this to a singleton of maximum internal degree gives \(\Delta(J[C])\le a\).
+If \(a\ge1\) and \(2x\le m\), we have \(\Delta(J[C])<a\).
+For singleton sides the conclusions hold directly.
+
+Write \(|A|=am+x\), \(|B|=bm+y\), where \(0\le x\le y<m\).
+If \(x=y=0\), apply induction to the two sides with \(a,b\) disjoint colors respectively.
+Otherwise \(x+y=m\) and \(a+b=k-1\).
+We will remove one independent class of size \(m\), meeting the two sides in \(x,y\) vertices respectively.
+On \(A\) the degree bound is already strict if \(a>0\).
+On \(B\) we must cover or meet the neighborhood of every vertex of internal degree \(b\).
+
+Choose \(T\) maximal independent among the vertices of degree \(b\) in \(J[B]\).
+If \(\varnothing\ne T\subsetneq B\), then \eqref{eq:cutclass} gives \(|T|\le2y-m\le y\).
+The same bound \(|T|\le y\) holds if \(T=\varnothing\) or \(T=B\), since in the latter case \(b=0\).
+Extend \(T\) to an independent \(y\)-set \(I_B\) in \(B\) greedily, using
+\(|B|\ge (b+1)y\) and \(\Delta(J[B])\le b\).
+Every \(t\in T\) has at most \(k-1-b=a\) neighbors in \(A\).
+Thus \(|A\setminus N_J(T)|\ge |A|-ay=(a+1)x\), enough for an independent \(x\)-set \(I_A\) there.
+
+In \(I_A\cup I_B\), all vertices of \(T\) are isolated.
+If an edge remains it crosses the partition.
+The \(m\) closed neighborhoods of the selected vertices then cover at most \(km-2\) vertices, since each endpoint is counted twice.
+Pick an uncovered vertex and replace the endpoint on its side by that vertex.
+This decreases the number of edges while preserving the side sizes, independence within each side and all previously isolated vertices.
+Iteration yields the desired independent class containing \(T\).
+Every degree-\(b\) vertex of \(J[B]\) belongs to \(T\) or has a neighbor in \(T\).
+The remaining sides have sizes \(am,bm\), and each nonempty side has maximum degree strictly less than its allotted number of colors.
+Induction on each nonempty side completes the coloring.
+\end{proof}
+
+\subsection{Bipartite matchings}\label{sec:hall}
+
+\begin{lemma}[Hall]\label{lem:hall}
+A bipartite graph with left side \(L\) has a matching covering \(L\) if and only if
+\(|N(S)|\ge |S|\) for every \(S\subseteq L\).
+If the sides have equal size \(b\), minimum degree at least \(b/2\) suffices for a perfect matching.
+\end{lemma}
+\begin{proof}
+Necessity follows by counting mates.
+If a maximum matching misses \(x\in L\), start at \(x\), following unmatched edges to the right and matched edges to the left.
+Every reached right vertex is matched, since otherwise reversing an alternating path enlarges the matching.
+The reached left set has as neighbors precisely the reached right set, whose mates are precisely the reached left vertices other than \(x\).
+This contradicts the inequality.
+For equal sides and the stated degree bound, each nonempty left set of size at most \(b/2\) has at least \(b/2\) neighbors.
+A larger set meets the neighborhood of every right vertex.
+\end{proof}
+
+\subsection{A fixed point for the price map}\label{sec:brouwer}
+
+\begin{lemma}[Brouwer]\label{lem:ball}
+Every continuous self-map of the closed unit ball in a finite-dimensional Euclidean space has a fixed point.
+\end{lemma}
+\begin{proof}
+The assertion is immediate in dimension zero.
+Enclose the ball in a simplex of dimension \(d\) in the same space.
+Precompose the given map with \(x\mapsto x/\max(1,\|x\|)\) to get a simplex self-map \(F\).
+Any fixed point of \(F\) lies in the ball.
+
+Apply repeated barycentric subdivision, coning each face's subdivided boundary to its barycenter.
+The maximum diameter decreases by a factor at most \(d/(d+1)\) per round.
+Indeed, vertices of a new simplex are barycenters of nested faces, and the larger average gives weight at least \(1/(d+1)\) to the smaller one.
+Write \(x_i,F_i(x)\) for barycentric coordinates, indexed from \(0\) to \(d\).
+Unless a vertex \(x\) is fixed, label it by an index \(i\) with \(x_i>F_i(x)\).
+Both coordinate sums are one, so such a label exists, and \(x_i>0\) makes it a label of the smallest face containing \(x\).
+
+The number of small simplices carrying all labels is odd.
+For dimension zero this is immediate for any labeling obeying the face rule.
+In positive dimension count incidences between small simplices and their facets carrying \(0,\ldots,d-1\).
+Interior facets count twice. A boundary facet of this kind can only lie opposite \(d\), where induction gives an odd count.
+Each simplex contributes once if fully labeled, twice if it has the first \(d\) labels and a repetition among them, and zero otherwise.
+This proves the parity assertion.
+
+Take a fully labeled simplex at every stage.
+By compactness and the diameter bound, along a subsequence their vertices converge to a common point \(x\).
+Continuity gives \(x_i\ge F_i(x)\) for every \(i\). Equality of the sums gives \(F(x)=x\).
+\end{proof}
+
 \section*{Acknowledgment of source material}
 The margin, bisection and sparse placement arguments develop constructions from two earlier notes,
 \emph{Exact graph packing with arbitrary attachments to two small remainders} and \emph{Exact packing with
@@ -3416,21 +4439,34 @@ short parts and unrestricted remainder sizes}.
 The repeated-exclusion argument also draws on the first note.
 All the arguments needed here are included above.
 
-\medskip
-\noindent AI assistance disclosure: Parts of the proof exploration, verification scripting, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
 \clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
 \begin{thebibliography}{99}
-\small
+\small\raggedright
+\bibitem{AB}
+M. Aigner and S. Brandt,
+\href{https://doi.org/10.1112/jlms/s2-48.1.39}{Embedding arbitrary graphs of maximum degree two},
+\emph{J. London Math. Soc.} (2) \textbf{48} (1993), no.~1, 39--51.
+
 \bibitem{BE}
 B. Bollobás and S. E. Eldridge,
-Packings of graphs and applications to computational complexity,
-\emph{J. Combin. Theory Ser. B} \textbf{25} (1978), 105--124.
+\href{https://doi.org/10.1016/0095-8956(78)90030-8}{Packings of graphs and applications to computational complexity},
+\emph{J. Combin. Theory Ser. B} \textbf{25} (1978), no.~2, 105--124.
+
+\bibitem{Brouwer}
+L. E. J. Brouwer,
+\href{https://doi.org/10.1007/BF01456931}{Über Abbildung von Mannigfaltigkeiten},
+\emph{Math. Ann.} \textbf{71} (1911), no.~1, 97--115.
 
 \bibitem{Cat74}
 P. A. Catlin,
-Subgraphs of graphs, I,
-\emph{Discrete Math.} \textbf{10} (1974), 225--233.
+\href{https://doi.org/10.1016/0012-365X(74)90119-8}{Subgraphs of graphs, I},
+\emph{Discrete Math.} \textbf{10} (1974), no.~2, 225--233.
 
 \bibitem{Cat}
 P. A. Catlin,
@@ -3439,45 +4475,66 @@ Ph.D. thesis, Ohio State University, 1976.
 
 \bibitem{CSS}
 B. Csaba, A. Shokoufandeh and E. Szemerédi,
-Proof of a conjecture of Bollobás and Eldridge for graphs of maximum degree three,
-\emph{Combinatorica} \textbf{23} (2003), 35--72.
+\href{https://doi.org/10.1007/s00493-003-0013-4}{Proof of a conjecture of Bollobás and Eldridge for graphs of maximum degree three},
+\emph{Combinatorica} \textbf{23} (2003), no.~1, 35--72.
 
 \bibitem{Davis}
 C. Davis,
 \href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/triangle-stability/}{Stability for the Bollobás--Eldridge--Catlin packing conjecture},
-online research note, December 2026.
+online research note, 2026.
 
 \bibitem{DavisGrid}
 C. Davis,
 \href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/mixed-axis-grid-capacity/}{Mixed-axis grid capacity}
 and
-\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/undersized-capacitated-pairs/}{Undersized
-grids by capacitated pair coloring},
+\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/undersized-capacitated-pairs/}{Undersized grids by capacitated pair coloring},
 online research notes, 2026.
+
+\bibitem{DB}
+L. DeBiasio,
+\href{https://arxiv.org/abs/2612.15724}{A shortcut to the Hajnal--Szemerédi theorem},
+arXiv:2612.15724 (2026).
+
+\bibitem{GHH}
+L. Gan, J. Han and J. Hu,
+\href{https://doi.org/10.1137/25M1777670}{A parameterized algorithm for \(K_r\)-factors in graphs of high minimum degree},
+\emph{SIAM J. Discrete Math.} \textbf{40} (2026), no.~4, 1667--1698.
+
+\bibitem{HS}
+A. Hajnal and E. Szemerédi,
+Proof of a conjecture of P. Erdős,
+in \emph{Combinatorial Theory and its Applications, II},
+Colloq. Math. Soc. János Bolyai \textbf{4}, North-Holland, Amsterdam, 1970, 601--623.
+
+\bibitem{Hall}
+P. Hall,
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets},
+\emph{J. London Math. Soc.} (1) \textbf{10} (1935), no.~1, 26--30.
 
 \bibitem{KKZ}
 D. Y. Kang, J. Kim and L.-M. Zhang,
-Graph packing and fractional chromatic number,
-\href{https://arxiv.org/abs/2612.33206}{arXiv:2612.33206} (2026).
+\href{https://arxiv.org/abs/2612.33206}{Graph packing and fractional chromatic number},
+arXiv:2612.33206 (2026).
 
 \bibitem{KKY}
 H. Kaul, A. V. Kostochka and G. Yu,
-\href{https://kostochk.web.illinois.edu/docs/2008/comb08ky.pdf}{On a graph packing conjecture by Bollobás, Eldridge and Catlin},
-\emph{Combinatorica} \textbf{28} (2008), 469--485.
+\href{https://doi.org/10.1007/s00493-008-2278-0}{On a graph packing conjecture by Bollobás, Eldridge and Catlin},
+\emph{Combinatorica} \textbf{28} (2008), no.~4, 469--485.
 
 \bibitem{Survey}
 H. A. Kierstead, A. V. Kostochka and G. Yu,
-\href{https://kostochk.web.illinois.edu/docs/2012/british09ky.pdf}{Extremal graph packing problems: Ore-type versus Dirac-type},
+\href{https://doi.org/10.1017/CBO9781107325975.006}{Extremal graph packing problems: Ore-type versus Dirac-type},
 in \emph{Surveys in Combinatorics 2009}, London Math. Soc. Lecture Note Ser. \textbf{365}, Cambridge University Press, 2009, 113--136.
 
 \bibitem{KL}
 J. Kim and H. Liu,
 \href{https://arxiv.org/abs/2612.10346}{The Bollobás--Eldridge--Catlin conjecture holds asymptotically},
-preprint, arXiv:2612.10346 (December 2026).
+arXiv:2612.10346 (2026).
 
 \bibitem{KX}
-Kim and Xiang,
-\href{https://arxiv.org/abs/2612.29071}{arXiv:2612.29071} (2026), Theorem~1.1 and Corollary~1.4 on prescribed class sizes.
+J. Kim and Z. Xiang,
+\href{https://arxiv.org/abs/2612.29071}{Prescribing color class sizes under an Ore-type degree condition},
+arXiv:2612.29071 (2026).
 
 \bibitem{Kun}
 G. Kun, announcement on graph packing,
@@ -3486,12 +4543,12 @@ See also the \href{https://archive.dimacs.rutgers.edu/archive/Events/2010/abstra
 
 \bibitem{LY}
 J. Lin and H. Yang,
-Packing sufficiently large graphs with one bounded maximum degree,
-\href{https://arxiv.org/abs/2612.05794}{arXiv:2612.05794} (December 2026).
+\href{https://arxiv.org/abs/2612.05794}{Packing sufficiently large graphs with one bounded maximum degree},
+arXiv:2612.05794 (2026).
 
 \bibitem{SS}
 N. Sauer and J. Spencer,
-Edge disjoint placement of graphs,
-\emph{J. Combin. Theory Ser. B} \textbf{25} (1978), 295--302.
+\href{https://doi.org/10.1016/0095-8956(78)90005-9}{Edge disjoint placement of graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{25} (1978), no.~3, 295--302.
 \end{thebibliography}
 \end{document}

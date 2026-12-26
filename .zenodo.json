@@ -1,9 +1,9 @@
 {
-  "title": "The Bollobás–Eldridge–Catlin conjecture for large degree bounds",
+  "title": "The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "v1.0.0",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>Two graphs of the same order pack if a bijection between their vertex sets takes every edge of one graph to a nonedge of the other. We prove that there is an absolute constant D₀ such that any two simple graphs of order n and maximum degrees at most a and b pack whenever min(a,b) ≥ D₀ and (a+1)(b+1) ≤ n+1. The result includes equality and imposes no restriction on the ratio of the degree bounds.</p><p>A repeated-exclusion argument reduces the problem to a graph with vanishing mean neighborhood defect. We distinguish edges between dense parts from the demands of vertices outside those parts and control both under exact integer class sizes. When only one graph has a small remainder, repeated exclusions in the other graph allow the temporary assignments to be placed.</p><p>Combined with the bounded-degree theorem of Kim and Liu or of Lin and Yang, the result implies the conjecture for all sufficiently large orders. We also determine the least degree threshold for the all-orders product bound ab ≤ (1−ε)n for sufficiently small positive ε. The threshold is 2/ε + O(1).</p>",
+  "description": "<p>Two graphs of order n pack if a bijection between their vertex sets takes every edge of the first graph to a nonedge of the second. We give a self-contained proof that for all sufficiently large n, every pair of simple graphs of order n with maximum degrees a and b satisfying (a+1)(b+1) ≤ n+1 packs. This includes equality and allows arbitrary ratios of the degrees.</p><p>When both degree bounds are large, repeated exclusions reduce the problem to arranging dense parts in an array with prescribed integer class sizes. For one fixed degree bound we give a recursive order threshold. If complete components cover almost all vertices, an exact count of the demands on sparse parts and a parity correction yield a clique tiling. Otherwise a random assignment to regular pairs is balanced in expectation and corrected to exact class sizes before embedding.</p><p>We also determine the least lower bound on both maximum degrees that suffices at every order under ab ≤ (1−ε)n for all sufficiently small positive ε.</p>",
   "keywords": [
     "graph packing",
     "Bollobás–Eldridge–Catlin conjecture",

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using this work."
-title: "The Bollobás–Eldridge–Catlin conjecture for large degree bounds"
+title: "The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders"
 type: software
 authors:
   - family-names: Wu
@@ -10,16 +10,17 @@ authors:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "v1.0.0"
-date-released: 2026-12-26
+version: "2.0.0"
+date-released: "2026-12-26"
 license: MIT
+repository-code: "https://github.com/zxcipo753/bollobas-eldridge-catlin-large-degrees"
 keywords:
   - graph packing
   - Bollobás–Eldridge–Catlin conjecture
   - extremal graph theory
 preferred-citation:
   type: unpublished
-  title: "The Bollobás–Eldridge–Catlin conjecture for large degree bounds"
+  title: "The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders"
   authors:
     - family-names: Wu
       given-names: Peiwei

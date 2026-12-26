@@ -1,56 +1,64 @@
-# The Bollobás–Eldridge–Catlin conjecture for large degree bounds
+# The Bollobás–Eldridge–Catlin conjecture for all sufficiently large orders
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
-December 26, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+December 26, 2026 · Version 2.0.0 · [Correspondence](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff)
 
-## Results
+## Main result
 
-Two graphs pack if a bijection between their vertex sets maps every edge of the first to a nonedge of the second.
+Two graphs pack if a bijection from the vertices of one graph to those of the other maps each edge to a nonedge.
 
-**Theorem 1.1.** There is an absolute constant $D_0$ such that simple graphs $A,B$ of order $n$ with $\Delta(A)\le a$, $\Delta(B)\le b$ and $\min(a,b)\ge D_0$ pack whenever
+**Theorem 1.2.** There is an absolute integer $n_0$ such that for every $n\ge n_0$, any two simple graphs $G_1,G_2$ of order $n$ pack whenever
 $$
-(a+1)(b+1)\le n+1.
+(\Delta(G_1)+1)(\Delta(G_2)+1)\le n+1.
 $$
-The proof includes equality and allows arbitrary ratios of the two degree bounds. The short-clique example at $n=(a+1)(b+1)-2$ shows that a uniform improvement by one vertex is impossible.
 
-**Corollary 1.2.** Combining the theorem with [Kim and Liu, Theorem 1.3](https://arxiv.org/abs/2612.10346) or [Lin and Yang, Theorem 1.1](https://arxiv.org/abs/2612.05794) gives the conjecture for every sufficiently large order. Only this corollary needs a bounded-degree theorem. The remaining finite orders and effective values of the thresholds are unresolved here.
+Equality is included. The two degrees may grow at arbitrarily different rates, and either degree may stay bounded. The proof gives no numerical value for $n_0$. The remaining finite orders are outside the conclusion.
 
-**Corollary 1.3.** For all sufficiently small positive $\varepsilon$, the least integer lower bound on both actual maximum degrees ensuring packing at every order under $ab\le(1-\varepsilon)n$ is
+## How the two ranges fit together
+
+- **Theorem 1.1** gives an absolute $D_0$ for which the product bound suffices whenever both degree bounds are at least $D_0$. Sections 2–8 prove this using repeated exclusions, dense parts, exact integer capacities and constrained colorings. Section 9 illustrates why several scales of interaction matter.
+- **Theorem 10.1** supplies an explicit recursion for an order threshold $n_*(a)$ for each fixed positive degree bound $a$. Section 10 treats matchings and proves the regularity estimates. Section 11 handles graphs covered almost entirely by complete components, including the parity obstruction. Sections 12–13 balance a random assignment to regular pairs, correct the class sizes and complete the embedding. Section 13.5 collects the thresholds.
+- **Theorem 1.2** follows on taking $D=\max\{2,\lceil D_0\rceil\}$ and $n_0=\max_{1\le i<D}n_*(i)$. An edgeless graph packs trivially. For smaller positive maximum degree $a<D$ use $n_*(a)$, and for $a\ge D$ use Theorem 1.1.
+
+Appendix C proves the clique tiling and matching lemma shared by the two arguments. Appendix G includes the proofs of equitable coloring, the bipartite matching criterion and the fixed point theorem, as well as the probability estimates.
+
+**Corollary 1.3** determines the least integer lower bound on both actual maximum degrees that guarantees packing at every order subject to $ab\le(1-\varepsilon)n$. For all sufficiently small positive $\varepsilon$ it is
 $$
 \left\lfloor\frac{1-\varepsilon+\sqrt{(1-\varepsilon)(1-2\varepsilon)}}{\varepsilon}\right\rfloor+1.
 $$
 
-## Reading the proof
+## Relation to earlier work
 
-Sections 2 and 3 reduce the problem to dense parts, outside vertices and two constrained colorings. Sections 4–6 construct the colorings, Section 7 places temporary vertices when only one graph has a small remainder, and Section 8 completes the packing. Section 9 explains the paired-block examples. The appendices include the repeated-exclusion argument, integer cuts, absorption, palette splitting and sparse placement.
+Version 1.0.0 appeared as [*The Bollobás–Eldridge–Catlin conjecture for large degree bounds*](https://doi.org/10.5281/zenodo.25660217). Its Corollary 1.2 deduced the large-order conclusion using a bounded-degree theorem. The present paper includes a proof of that step and retains the numbering of the large-degree theorem.
+
+[Lin and Yang, Theorem 1.1](https://arxiv.org/abs/2612.05794) and [Kim and Liu, Theorem 1.3](https://arxiv.org/abs/2612.10346) already give the qualitative bounded-degree conclusion. Section 1.1 describes the connections between the methods. The proof uses neither preprint as a theorem input. The equitable coloring argument follows [DeBiasio, Section 2](https://arxiv.org/abs/2612.15724) and is proved in full.
 
 ## Reproduction
 
-Build the single-file manuscript with Tectonic. The bibliography is part of the source.
+From the directory containing the paper, check the original files before recompiling. The manifest covers the other seven files. A fresh build may change the PDF timestamp.
 
-```sh
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
 tectonic main.tex
-```
+OMP_NUM_THREADS=1 python3 verify.py
+~~~
 
-The verifier uses the Python standard library, exact integers and rational arithmetic. Sampled tests use a fixed seed. Keep assertions enabled.
+The source includes its bibliography. The program needs only Python 3.8 or later and the standard library. Leave assertions enabled. Calculations use integers and rational numbers. Sampled checks use a fixed seed.
 
-```sh
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
-```
-
-| Check | Scope of the supplied run |
+| Checks | Coverage |
 |---|---|
-| Explicit identity packings | 52 instances, 2,919,372 vertices. The full multiscale grids use $m=4,5$. |
-| Paired blocks | 66 cyclic block graphs, 616,665 nonempty subsets of size at most 10 in the $P=10,d=2$ block, and 4,753 symbolic levels for $4\le m\le100$. |
-| Neighborhoods and deletion | 202,013 closed-neighborhood identities, 3,076 stationary kernels and 32 complete deletion distributions. |
-| Integer margins | 2,653 mixed profiles and 656 signed-transfer profiles, including 432 with repeated transfers. |
-| Elementary probability estimates | 729 proposal profiles on a six-vertex graph and 728 one-color perturbations of the sampling distribution. |
-| Algebra | 10 polynomial certificates in the binomial basis and selected exponent comparisons. |
+| Explicit array packings | 52 instances on 2,919,372 vertices in total. The full multiscale grids use $m=4,5$. |
+| Paired blocks | 66 cyclic graphs, 616,665 nonempty subsets of size at most ten for $P=10,d=2$, and 4,753 symbolic levels through $m=100$. |
+| Deletion laws | 202,013 closed-neighborhood identities, 3,076 stationary kernels and 32 complete deletion distributions. |
+| Large-degree margins | 2,653 mixed profiles and 656 signed-transfer profiles, including 432 with repeated transfers. |
+| Coefficient checks | 10 binomial-basis certificates and 24 positivity certificates after clearing powers of $r$. |
+| Fixed-degree arithmetic | 49,530 floor and remainder cases, 275,592 integer profiles, 80 multi-affine corners and 54 parity and availability types. |
+| Explicit fixed-degree constructions | 1,460 packings, including 99 with equality at the actual degrees. Both sides of the two-class band have their own checked degree bound. |
+| Price cuts | 38,203 induced-path and exclusion-union tests in strict price order, including 58 with the first order completely blocked. |
+| Small graphs | 304,393 saturated pairs including repeated isomorphism types. The small graphs and fixed-degree constructions together account for 4,372,140 vertex images. |
 
-The program checks these identities, examples and inequalities. The existence of the colorings, the simultaneous probability estimates, the asymptotic reduction and the theorem are proved analytically. The script is neither a general packing algorithm nor a formal verification of the theorem.
+Section 14 specifies the enumeration limits. The checks concern the stated identities, witnesses and inequalities. The asymptotic reasoning, the simultaneous probabilistic estimates and the existence of the required colorings and embeddings are proved analytically.
 
-To check the distributed files before rebuilding, run `shasum -a 256 -c SHA256SUMS.txt`. The manifest covers the seven other files, including the hidden metadata file. PDF build timestamps can change the digest after recompilation.
-
-The [MIT license](LICENSE) applies to this package. Citation details are in [CITATION.cff](CITATION.cff).
+The [MIT license](LICENSE) covers the package.
