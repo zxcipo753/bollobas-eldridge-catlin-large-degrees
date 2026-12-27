@@ -3,11 +3,11 @@
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 December 26, 2026 · [Correspondence](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](gm013-bec-deep-lean4-l120.tar.xz) · [Python verifier](verify.py) · [Repository](https://github.com/zxcipo753/exact-bollobas-eldridge-catlin-large-orders)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](gm013-bec-deep-lean4-l120.tar.xz) · [Python verifier](verify.py) · [Repository](https://github.com/zxcipo753/bollobas-eldridge-catlin-large-degrees)
 
-**Lean 4 companion v2.2.0** · [Published paper v2.1.0](https://doi.org/10.5281/zenodo.25665968) · [All versions](https://doi.org/10.5281/zenodo.25660216)
+[Published version](https://doi.org/10.5281/zenodo.25671716)
 
-This update extends the formal proofs and revises Section 15 to describe their scope. The rest of the manuscript and the Python verifier are unchanged.
+The manuscript gives the clique obstruction for each feasible pair of maximum degrees outside the product bound and makes the finite range of Lemma A.2 explicit. The archived formalization and Python verifier are unchanged.
 
 ## The packing theorem
 
@@ -42,7 +42,7 @@ The project has **34 modules**. The import module `GM013.lean` brings together 1
 
 The archive preserves the verified files byte for byte. The following clarifications apply to `LEAN_BUNDLE/SCOPE.md` and agree with Section 15.
 
-1. **Cluster adjacency in `Greedy.lean`.** The host $J$ is nonempty and the clusters have common size $N>0$. In `regular_embedding`, `hmap` requires that for every guest edge $xy$, the assigned labels $c(x),c(y)$ are adjacent in `reduced J C d ε`. The clusters must be distinct and form an $\epsilon$-regular pair of density at least $d$. With this assignment, $\Delta(G)\le r$, $0<d-\epsilon\le1$, $0<\epsilon\le(d-\epsilon)^r$ and $\lvert V(G)\rvert+r\epsilon N<(d-\epsilon)^rN$ give an injective embedding respecting the clusters. `SmallGraph.lean` proves `hmap` using the proper coloring and the reduced clique.
+1. **Cluster adjacency in `Greedy.lean`.** The host $J$ is nonempty and the clusters have common size $N>0$. In `regular_embedding`, `hmap` requires that for every guest edge $xy$, the assigned labels $c(x),c(y)$ are adjacent in `reduced J C d ε`. The labels must be distinct, and their sets must satisfy the regularity inequalities and density threshold. The general embedding step allows overlapping sets. The application in `small_colored` assumes pairwise disjoint classes. With this assignment, $\Delta(G)\le r$, $0<d-\epsilon\le1$, $0<\epsilon\le(d-\epsilon)^r$ and $\lvert V(G)\rvert+r\epsilon N<(d-\epsilon)^rN$ give an injective embedding respecting the clusters. `SmallGraph.lean` proves `hmap` using the proper coloring and the reduced clique.
 2. **Two sparse tolerances and 8,127 reduced-clique tests.** For each of the 126 integers $3\le r\le128$, `verify.py` sets $\alpha=1/(100r)$ and $\sigma=\alpha/(100r)$ and checks $r\sigma<\alpha/2$ and $2r\alpha<1/4$. Neither tolerance has a log counter. The `reduced clique bounds` counter records the separate inequality $(k-1)(1/k+6/(100r^2))<1$ for $2\le k\le r$, giving $\sum_{r=3}^{128}(r-1)=8{,}127$ tests.
 3. **The 512-vertex rotation example.** On both copies of $\mathbb Z/512\mathbb Z$, `examples.py` uses the same perfect matching of consecutive pairs $\{2i,2i+1\}$ for $0\le i<256$. Row $x$ excludes only column $x+2$. Both the identity and $x\mapsto x+1$ respect the board. The identity has 256 common undirected edges. The shift has none. These counts depend on the labeling. For any two perfect matchings, composing the first mate map, the placement and the second mate map gives a bijection, so at most one cell is lost per row and column.
 

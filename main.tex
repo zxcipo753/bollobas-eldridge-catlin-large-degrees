@@ -30,14 +30,13 @@
 \maketitle
 
 \begin{abstract}
-Two graphs of order \(n\) pack if a bijection between their vertex sets takes every edge of the first to a nonedge of the second.
-We prove that for all sufficiently large \(n\), any two simple graphs of order \(n\) with maximum degrees \(a,b\) satisfying
-\((a+1)(b+1)\le n+1\) pack.
-The proof is self-contained and includes equality.
-When both degree bounds are large, repeated exclusions reduce the problem to arranging dense parts in an array.
-We control the demands of the remaining vertices while prescribing integer class sizes.
-For a fixed smaller degree bound, we give a recursive order threshold.
-The argument uses a clique tiling with a parity correction when almost all vertices lie in complete components, and an exactly balanced assignment to regular pairs otherwise.
+We prove that for all sufficiently large \(n\), any two simple graphs of order \(n\) with maximum degrees \(a,b\) pack whenever \((a+1)(b+1)\le n+1\).
+A packing is a bijection taking edges of the first graph to nonedges of the second.
+For every pair of integers \(0\le a,b<n\) violating the bound, disjoint unions of cliques give a counterexample with these maximum degrees.
+Our proof is self-contained.
+When both degrees are large, with no restriction on their ratio, repeated exclusions reduce the problem to arranging dense parts in an array.
+We prescribe class sizes while controlling the demands of the remaining vertices.
+For one fixed positive degree bound, we give a recursive order threshold using a clique tiling with a parity correction or a balanced assignment to regular pairs.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -46,27 +45,27 @@ Let \(A\) and \(B\) be simple graphs of order \(n\).
 A \emph{packing} is a bijection \(\pi:V(A)\to V(B)\) such that
 \(xy\in E(A)\) implies \(\pi(x)\pi(y)\notin E(B)\).
 Equivalently, \(A\) embeds in the complement of \(B\).
-Bollobás and Eldridge~\cite{BE} and Catlin~\cite{Cat74,Cat} conjectured that
-\((\Delta(A)+1)(\Delta(B)+1)\le n+1\) suffices.
+Bollobás and Eldridge~\cite{BE} and Catlin~\cite{Cat} conjectured that
+\((\Delta(A)+1)(\Delta(B)+1)\le n+1\) suffices. See also Catlin~\cite{Cat74} and the historical account in~\cite[Conjecture~2.7]{Survey}.
 We first give a uniform result for large degree bounds.
 
 \begin{theorem}[Large degree bounds]\label{thm:main}
-There is an absolute constant \(D_0\) such that for all integers \(a,b,n\) with
+There is an absolute constant \(D_0\) such that if integers \(a,b,n\) satisfy
 \[
        \min\{a,b\}\ge D_0,\qquad (a+1)(b+1)\le n+1,
 \]
-any two simple graphs \(A,B\) of order \(n\) with \(\Delta(A)\le a\) and \(\Delta(B)\le b\) pack.
+then any two simple graphs \(A,B\) of order \(n\) with \(\Delta(A)\le a\) and \(\Delta(B)\le b\) pack.
 \end{theorem}
 
 The ratio of the bounds is unrestricted.
-For each fixed \(a\ge1\), Theorem~\ref{thm:fixed} gives a second result with an explicit recursive threshold \(n_*(a)\) on the order and no lower bound on \(b\).
+For fixed \(a\ge1\), Theorem~\ref{thm:fixed} gives a recursive order threshold \(n_*(a)\) independent of \(b\).
 Together these give our main conclusion.
 
 \begin{theorem}[All sufficiently large orders]\label{thm:orders}
-There exists an absolute integer \(n_0\) such that for every \(n\ge n_0\) and every pair of simple graphs \(G_1,G_2\) of order \(n\),
+There is an absolute integer \(n_0\) such that for all \(n\ge n_0\) and all simple graphs \(A,B\) of order \(n\),
 \[
-  (\Delta(G_1)+1)(\Delta(G_2)+1)\le n+1
-  \quad\Longrightarrow\quad G_1\text{ and }G_2\text{ pack}.
+  (\Delta(A)+1)(\Delta(B)+1)\le n+1
+  \quad\Longrightarrow\quad A\text{ and }B\text{ pack}.
 \]
 \end{theorem}
 
@@ -120,13 +119,16 @@ At \(n=PQ-1\), however, \(1-ab/n=(a+b)/n\), on the scale of \(1/a+1/b\).
 Theorem~\ref{thm:main} reaches this point even when one degree grows more slowly than every positive power of the other.
 Substituting this varying slack into a fixed-parameter result would require uniform control of the degree threshold.
 
-For every \(P,Q\ge3\), the endpoint fails one vertex below it. In the classical short-clique example~\cite[Example~2.8]{Survey}, take
-\[
-  A=(Q-1)K_P\sqcup K_{P-2},\qquad B=(P-1)K_Q\sqcup K_{Q-2}.
-\]
-Each full clique of \(A\) must meet all \(P\) cliques of \(B\) under any packing.
-The shortest clique of \(B\) has only \(Q-2\) vertices for \(Q-1\) such demands.
-More generally, prescribed class sizes in the case where one graph is a disjoint union of cliques are treated by Kim and Xiang~\cite[Theorem~1.1 and Corollary~1.4]{KX}.
+The bound is necessary for a guarantee at each pair of maximum degrees.
+Indeed, let \(1\le P,Q\le n\) and \(n\le PQ-2\).
+Form \(A\) from as many disjoint \(K_P\)'s as possible and a clique on any remaining vertices, and form \(B\) likewise with \(Q\).
+Their maximum degrees are exactly \(P-1,Q-1\).
+If \(n\le(P-1)Q\), a full clique of \(A\) cannot meet \(P\) distinct components of \(B\).
+The transposed argument applies if \(n\le(Q-1)P\).
+Otherwise write \(n=PQ-h\), where \(2\le h<\min(P,Q)\).
+Each of the \(Q-1\) full cliques of \(A\) must use one vertex of every component of \(B\), but its shortest component has only \(Q-h\) vertices.
+At \(h=2\) this is the classical short-clique example~\cite[Example~2.8]{Survey}.
+For the more general question of which individual unions of cliques pack with every graph of a given degree bound, see Kim and Xiang~\cite[Theorem~1.1 and Corollary~1.4]{KX}.
 
 We also recall the parity example in \cite[Section~14.1]{KL}, cf.~\cite[Examples 2.8--2.9]{Survey}. Take \(P\ge 3\) and even \(Q\ge4\) and put
 \[
@@ -189,7 +191,7 @@ They must be controlled at the rows actually chosen. A family of such examples a
 
 Davis~\cite[Section~5 and the main theorem]{Davis} gives a triangle stability result that already implies the reduction to one graph with
 vanishing average neighborhood defect in a growing sequence of counterexamples.
-Related grid arguments for prescribed parts and capacities appear in~\cite{DavisGrid}.
+Davis also studies grids with prescribed parts and capacities~\cite{DavisGrid,DavisPairs}.
 We give a self-contained reduction in \appref{reduction}.
 The rest of the proof starts with arbitrary graphs, extracts the parts, and controls both kinds of
 interaction even when one remainder occupies a positive fraction of its graph.
@@ -1239,14 +1241,13 @@ Let \(n_i\) be the number of nonreserve vertices of color \(i\).
 The reserve must fill \(g_i-n_i\) slots of color \(i\).
 These counts equal \(m'/d\) within \(O(mL^{-40})\), hence are positive.
 Give each vertex the slots for its list \(L_v\).
-All row and slot degrees divided by \(m'\) differ from \(q=k_0/d\) by \(O(L^{-33})\).
+All vertex and slot degrees divided by \(m'\) differ from \(q=k_0/d\) by \(O(L^{-33})\).
 Every pair of slots has at least \(\gamma_0^2 m'/10\) common vertices by the joint counts, also for the same color.
 Apply Lemma~\ref{lem:rotation} with slots as rows, \(c'=\gamma_0^2/100,\ \eta=(c')^{10}/10^6\), and the
 residual graph of disjoint cliques of slots versus the graph on the reserve.
 The residual maximum degrees are at most \(2m'/d\) and \(\log^2 L\), so the product is less than \(\eta m'\), as is the first degree.
 Thus for any matching the unsafe counts are within the required budget in both directions.
-All hypotheses hold since \(\eta\) is of order \(L^{-0.02}\) and \(m'\) is large even compared with the
-polynomial thresholds in that elementary rotation proof.
+Indeed, \(\eta\) has order \(L^{-0.02}\) and \(q=k_0/d\sim\gamma_0/2\), so even after these losses each slot retains at least \((q-O(L^{-33})-\eta)m'>c'm'\) choices.
 The resulting matching preserves properness on the reserve and across its cut because the lists excluded all previously adjacent colors.
 This finishes the construction under \eqref{eq:leaf}.
 
@@ -1865,7 +1866,7 @@ Apart from the notation, only the tiling lemma of \appref{tilings} and the eleme
 In particular, there is no large-degree hypothesis in this part.
 
 \begin{theorem}[One fixed degree bound]\label{thm:fixed}
-For every integer \(a\ge1\) there is an effectively specified integer \(n_*(a)\) with the following property.
+For each integer \(a\ge1\), a finite recursion gives an integer \(n_*(a)\) with the following property.
 For all integers \(n\ge n_*(a)\) and \(b\ge0\), if \(G,B\) are simple graphs of order \(n\) with
 \begin{equation*}
 \Delta(G)\le a,\qquad \Delta(B)\le b,\qquad (a+1)(b+1)\le n+1,
@@ -2712,13 +2713,14 @@ Each graph extends to an edge-maximal graph under its degree bound.
 Its deficient vertices form a clique.
 Listing those vertices first, the search gives consecutive names to newly encountered neighbors, since unseen vertices have identical exposed incidences.
 An independent recursion counts labeled graphs by residual degree sequences.
-The program checks each permutation and each mapped edge.
+For each tested pair the program checks that the returned map is a permutation and that every edge maps to a nonedge.
 The 304,393 graph pairs tested include repeated isomorphism types.
 
 \section{Formalization}\label{sec:formalization}
 
 The Lean~4 companion proves finite cases in both degree ranges, with packing as in \secref{intro}.
 The full statements of Theorems~\ref{thm:main}, \ref{thm:orders} and~\ref{thm:fixed} remain outside the formalization.
+In particular, the large-degree construction, existence of the regular partition, sparse completion, price balancing and probabilistic spanning embedding remain analytic.
 The 34 modules, including one import module, contain 384 explicitly stated theorems.
 The checked export has 19,115 declarations including dependencies and generated auxiliaries.
 Its only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
@@ -2732,25 +2734,30 @@ If \(G\) is \(d\)-degenerate, Lean also proves packing for \((a+d)b<n\).
 Under the product bound it therefore suffices that \(db<a+b\).
 
 \paragraph{Matching and rotation.}
-The finite version of Lemma~\ref{lem:rotation} takes \(\eta m\ge1\).
-The degree and common-neighbor bounds give a perfect matching of \(F\).
+The formal proof of the rotation step of Lemma~\ref{lem:rotation} assumes \(\eta m\ge1\).
+The remaining case has \(\Delta(A')=0\).
+In both cases the degree and common-neighbor bounds give a perfect matching of \(F\).
 To pack the residual graphs, the proof minimizes conflicts and uses rotations.
 It requires the safe row minimum and the loss bounds of the lemma for \emph{every} perfect matching of \(F\).
 With the other hypotheses retained, \(\Delta(A')\Delta(B')\le\eta m\) and row minimum at least \((c+\eta)m\) in \(F\) imply these tests.
 
 \paragraph{Correcting class sizes.}
 Start with a homomorphism to the reduced graph and an independent set of centers.
+The prescribed sizes must sum to the order of the graph.
 For each class with surplus \(s\) and each deficit class, at least \(s\) centers in the former must be eligible to move to the latter.
 A center is eligible if the destination is adjacent to every neighbor's old label.
 Hall's theorem selects distinct centers even when the lists overlap, giving the prescribed sizes.
-Under additional bounds on forbidden degrees between classes and on class sizes, swaps within classes give a packing.
+For example, if the reduced graph is \(R\) and each vertex of \(B\) has at most \(d\) forbidden neighbors in each class adjacent to its own, the corrected assignment yields a packing by swaps within classes provided each target class has size greater than \((\Delta(R)+1)ad\).
 
 \paragraph{Small embeddings.}
 In \texttt{Greedy.lean} the host \(J\) is nonempty and the clusters have common size \(N>0\).
 The hypothesis \texttt{hmap} requires the endpoints of every guest edge to be assigned to adjacent vertices of the reduced graph.
-Thus the two clusters must be distinct and form an \(\epsilon\)-regular pair of density at least \(d\).
+The labels must be distinct. Their sets must satisfy the \(\epsilon\)-regularity inequalities and have density at least \(d\), but this step does not require disjointness.
 For \(\Delta(G)\le r\), \(0<d-\epsilon\le1\), \(0<\epsilon\le(d-\epsilon)^r\) and \(|V(G)|+r\epsilon N<(d-\epsilon)^rN\), the proof gives an injective embedding respecting the assignment.
-For the embedding step of Lemma~\ref{lem:smallgraph}, \texttt{SmallGraph.lean} takes the partition and exception bounds as hypotheses, finds a reduced clique and derives \texttt{hmap} from the proper coloring.
+For Lemma~\ref{lem:smallgraph}, \texttt{small\_colored} assumes disjoint equal classes with the prescribed size and count bounds.
+It allows at most \(3d_s^2v\) uncovered vertices and, for each class, at most \(d_s^2v\) vertices in classes forming irregular pairs with it.
+These bounds follow from the pruning in Lemma~\ref{lem:regular} since \(\sqrt{\epsilon_s}\le d_s^2\).
+The proof finds a reduced clique and derives \texttt{hmap} from the proper coloring.
 
 \paragraph{Deletion and arithmetic.}
 Let \(S\subseteq V(G)\) have size divisible by an integer \(D>\Delta(G)\).
@@ -2758,15 +2765,12 @@ Stationary deletion gives a law on independent subsets of \(S\) of size \(|S|/D\
 Lean also proves the exclusion identity for two independent draws, the ten polynomial inequalities for integers \(d\ge2,\ P\ge16d\) and positivity of all 24 Laurent expressions for every real \(r\ge3\).
 
 \paragraph{Python checks.}
-For each integer \(3\le r\le128\), \texttt{verify.py} sets \(\alpha=1/(100r)\), \(\sigma=\alpha/(100r)\) and checks the sparse tolerances \(r\sigma<\alpha/2\) and \(2r\alpha<1/4\) without counting them.
-The 8,127 reduced-clique tests count the pairs \((r,k)\) with \(2\le k\le r\) in this range.
-In a separate rotation example, \texttt{examples.py} uses the same perfect matching of consecutive pairs \(\{2i,2i+1\}\), \(0\le i<256\), on both copies of \(\mathbb Z/512\mathbb Z\).
-Only column \(x+2\) is excluded in row \(x\).
-The identity has 256 common undirected edges and the shift \(x\mapsto x+1\) has none.
-For arbitrary perfect matchings the loss in each row and column is still at most one, since composing the two mate maps with the placement gives a bijection.
-
-\paragraph{Scope.}
-The general large-degree construction, existence of the regular partition, full sparse completion, price balancing and the probabilistic spanning embedding remain analytic.
+For \(3\le r\le128\), \texttt{verify.py} checks \(r\sigma<\alpha/2\) and \(2r\alpha<1/4\) without counting them.
+The 8,127 reduced-clique tests count \((r,k)\) with \(2\le k\le r\) in this range.
+In \texttt{examples.py}, both graphs on \(\mathbb Z/512\mathbb Z\) consist of the pairs \(\{2i,2i+1\}\), \(0\le i<256\).
+Row \(x\) excludes only \(x+2\).
+The identity has 256 common edges and the unit shift has none.
+For any two perfect matchings, composing their mate maps with the placement gives a bijection, so the loss is at most one per row and column.
 
 \clearpage
 \appendix
@@ -2834,7 +2838,7 @@ In a bipartite graph of choices, a common column of two rows allows us to redire
 Many common columns give a short rotation, even if a small set of rows has only a minimum degree guarantee.
 
 \begin{lemma}[Matching and rotation]\label{lem:rotation}
-Fix \(0<c<1/4\), take \(0<\eta<c^{10}/10^5\), and take \(m\) sufficiently large.
+Fix \(0<c<1/4\), \(0<\eta<c^{10}/10^5\) and an integer \(m\ge1\).
 Suppose \(U\) is a bipartite graph on \(m\) rows and \(m\) columns, contained in a graph \(F\).
 For some \(c\le q\le1\),
 
@@ -2871,9 +2875,9 @@ A violation of Lemma~\ref{lem:hall} in \(F\) would give an empty rectangle with 
 Both sets are nonempty.
 The column minimum degree gives \(s\le1-c+\eta\), and the row minimum degree gives \(t\le1-c\), hence \(s>c\).
 This contradicts \eqref{eq:a1}.
-Indeed, if a maximum matching leaves a row exposed, every column alternating-reachable from it must be matched to another reachable row.
-The reachable rows then have fewer neighbors than their own number.
 
+If \(\eta m<1\), then \(A'\) is edgeless and the matching already suffices.
+Assume henceforth that \(\eta m\ge1\).
 Choose \(p\) minimizing the number of conflicts.
 Suppose \(x\) is an endpoint of one.
 Form a digraph with arc \(u\to v\) when \((u,p(v))\) is safe in \(F\).
@@ -2886,7 +2890,10 @@ The first step reaches at least \((c-\eta)m\) vertices other than \(x\).
 Reaching an in-neighbor of \(x\) closes an independent directed cycle.
 Otherwise the reached set omits at least \((c-2\eta)m\) vertices.
 In one more step, each saved path disallows at most its number of vertices times \((1+\Delta(A'))\) possible extensions.
-For paths with at most \(100/c^2\) vertices this discards at most \(c^2m^2/100\) arcs in total, for \(m\) large.
+For paths with at most \(100/c^2\) vertices the total number of discarded arcs is at most
+\[
+  m(100/c^2)(1+\Delta(A'))\le 200\eta m^2/c^2<c^2m^2/100.
+\]
 At least \(c^2m/40\) new endpoints are reached.
 This cannot persist for \(\lceil 50/c^2\rceil\) steps.
 Rotate \(p\) around the resulting cycle.
@@ -4074,9 +4081,12 @@ Initially it is the matrix just constructed.
 Use the left mass in this matrix as the actual desired probability.
 In a child first restrict each received row to that child and renormalize.
 For each color, require its received sum to be within \(O(T^{-1/20})\bar h\) of its target.
-This holds by the linear test proved in \secref{flips} below, since each normalized entry is \(O(T^{-1+b})\) and the expected sum is exactly the target.
-In this application scale by \(T^{1-b}/(C \bar h)\) for a large absolute \(C\).
-Explicitly, the additive term after undoing the scaling is \(O(T^{-1/2+b})\bar h\), and the relative term is \(O(T^{-1/20})\bar h\).
+Before block rounding, the probability of receiving a row cancels its renormalization factor, so the expected sum is exactly \(g_i\).
+Rounding in \secref{flips} preserves zero probabilities and changes each positive probability by a relative \(O(T^{-1/10+b})\), since it was at least a constant times \(T^{-b}\).
+Thus the bias is \(O(T^{-1/10+b})\bar h\).
+Each normalized entry is \(O(T^{-1+b})\).
+Apply the linear test there after scaling by \(T^{1-b}/(C\bar h)\) for a large absolute \(C\).
+Undoing the scaling gives an additive error \(O(T^{-1/2+b})\bar h\) and a relative error \(O(T^{-1/20})\), as required.
 
 The transfer construction works within the child as well.
 Track the following two kinds of fixed subsets by inverse-weight linear tests divided by \(\bar h\).
@@ -4175,8 +4185,9 @@ For a column of the forbidden board, multiply the subset coefficients by \(L^{60
 This is admissible since \(\bar h\ge L^{9900}\).
 Dividing back gives terminal fraction \(O(L^{-800}+L^{-600-1/2})\).
 At any time \(O(T)\) descendant sets, colors and matrix tests involve a vertex.
-The subset and matrix tests have block changes within the stated bound, since their per-vertex bounds are
-\(O(T^b/\bar h)\) or \(O(1/\bar h)\), and row sums are polynomial in \(T\).
+The per-vertex bounds are \(O(1/\bar h)\) for scaled matrix entries and \(O(T^b/\bar h)\) for ordinary subsets.
+For a board column the bound becomes \(O(L^{600}T^b/\bar h)=O(T^b)\).
+Thus a block changes any of these tests by \(O(T^{1/5+b})\), and the sums of change bounds are polynomial in \(T\).
 
 \subsection{Degree, interaction and input estimates}\label{sec:boarddeg}
 
@@ -4486,13 +4497,6 @@ By compactness and the diameter bound, along a subsequence their vertices conver
 Continuity gives \(x_i\ge F_i(x)\) for every \(i\). Equality of the sums gives \(F(x)=x\).
 \end{proof}
 
-\section*{Acknowledgment of source material}
-The margin, bisection and sparse placement arguments develop constructions from two earlier notes,
-\emph{Exact graph packing with arbitrary attachments to two small remainders} and \emph{Exact packing with
-short parts and unrestricted remainder sizes}.
-The repeated-exclusion argument also draws on the first note.
-All the arguments needed here are included above.
-
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. \mbox{AI assistants (Antigravity and Codex)} contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
@@ -4501,7 +4505,7 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 \addcontentsline{toc}{section}{References}
 
 \begin{thebibliography}{99}
-\small\raggedright
+\small\raggedright\setlength{\itemsep}{2pt}
 \bibitem{AB}
 M. Aigner and S. Brandt,
 \href{https://doi.org/10.1112/jlms/s2-48.1.39}{Embedding arbitrary graphs of maximum degree two},
@@ -4535,24 +4539,27 @@ B. Csaba, A. Shokoufandeh and E. Szemerédi,
 \bibitem{Davis}
 C. Davis,
 \href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/triangle-stability/}{Stability for the Bollobás--Eldridge--Catlin packing conjecture},
-online research note, 2026.
+online research note, 14 December 2026.
 
 \bibitem{DavisGrid}
 C. Davis,
-\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/mixed-axis-grid-capacity/}{Mixed-axis grid capacity}
-and
-\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/undersized-capacitated-pairs/}{Undersized grids by capacitated pair coloring},
-online research notes, 2026.
+\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/mixed-axis-grid-capacity/}{Bollobás--Eldridge--Catlin: a common grid criterion for opposite count offsets},
+online research note, 13 December 2026.
+
+\bibitem{DavisPairs}
+C. Davis,
+\href{https://itsdavis.com/solved-conjectures/results/bec-matched-triangle-factors/undersized-capacitated-pairs/}{Bollobás--Eldridge--Catlin: undersized grids by capacitated pair coloring},
+online research note, 13 December 2026.
 
 \bibitem{DB}
 L. DeBiasio,
 \href{https://arxiv.org/abs/2612.15724}{A shortcut to the Hajnal--Szemerédi theorem},
-arXiv:2612.15724 (2026).
+arXiv:2612.15724, submitted 9 December 2026.
 
 \bibitem{GHH}
 L. Gan, J. Han and J. Hu,
 \href{https://doi.org/10.1137/25M1777670}{A parameterized algorithm for \(K_r\)-factors in graphs of high minimum degree},
-\emph{SIAM J. Discrete Math.} \textbf{40} (2026), no.~4, 1667--1698.
+\emph{SIAM J. Discrete Math.} \textbf{40} (2026), no.~4, 1667--1698. Published online 5 October 2026.
 
 \bibitem{HS}
 A. Hajnal and E. Szemerédi,
@@ -4568,7 +4575,7 @@ P. Hall,
 \bibitem{KKZ}
 D. Y. Kang, J. Kim and L.-M. Zhang,
 \href{https://arxiv.org/abs/2612.33206}{Graph packing and fractional chromatic number},
-arXiv:2612.33206 (2026).
+arXiv:2612.33206, submitted 20 December 2026.
 
 \bibitem{KKY}
 H. Kaul, A. V. Kostochka and G. Yu,
@@ -4583,12 +4590,12 @@ in \emph{Surveys in Combinatorics 2009}, London Math. Soc. Lecture Note Ser. \te
 \bibitem{KL}
 J. Kim and H. Liu,
 \href{https://arxiv.org/abs/2612.10346}{The Bollobás--Eldridge--Catlin conjecture holds asymptotically},
-arXiv:2612.10346 (2026).
+arXiv:2612.10346, submitted 7 December 2026.
 
 \bibitem{KX}
 J. Kim and Z. Xiang,
 \href{https://arxiv.org/abs/2612.29071}{Prescribing color class sizes under an Ore-type degree condition},
-arXiv:2612.29071 (2026).
+arXiv:2612.29071, submitted 17 December 2026.
 
 \bibitem{Kun}
 G. Kun, announcement on graph packing,
@@ -4598,7 +4605,7 @@ See also the \href{https://archive.dimacs.rutgers.edu/archive/Events/2010/abstra
 \bibitem{LY}
 J. Lin and H. Yang,
 \href{https://arxiv.org/abs/2612.05794}{Packing sufficiently large graphs with one bounded maximum degree},
-arXiv:2612.05794 (2026).
+arXiv:2612.05794, submitted 3 December 2026.
 
 \bibitem{SS}
 N. Sauer and J. Spencer,
