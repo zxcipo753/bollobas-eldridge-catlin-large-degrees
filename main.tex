@@ -2720,9 +2720,12 @@ The 304,393 graph pairs tested include repeated isomorphism types.
 
 The Lean~4 companion proves finite cases in both degree ranges, with packing as in \secref{intro}.
 The full statements of Theorems~\ref{thm:main}, \ref{thm:orders} and~\ref{thm:fixed} remain outside the formalization.
-In particular, the large-degree construction, existence of the regular partition, sparse completion, price balancing and probabilistic spanning embedding remain analytic.
-The 34 modules, including one import module, contain 384 explicitly stated theorems.
-The checked export has 19,115 declarations including dependencies and generated auxiliaries.
+The large-degree construction, the paper's regularity recurrence, general sparse completion, price balancing and the full spanning procedure remain analytic.
+The companion proves a regular partition result with a different bound.
+It deduces Theorem~\ref{thm:orders} assuming Theorem~\ref{thm:main} and the fixed cases \(3\le i<\max\{2,\lceil D_0\rceil\}\).
+For Corollary~\ref{cor:slack}, only sufficiency assumes Theorem~\ref{thm:main}. The rounding and short-clique lower bound are unconditional.
+The 65 modules, including one import module, contain 500 explicitly stated theorems.
+The checked export has 29,066 declarations including dependencies and generated auxiliaries.
 Its only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \paragraph{Finite packing.}
@@ -2762,15 +2765,14 @@ The proof finds a reduced clique and derives \texttt{hmap} from the proper color
 \paragraph{Deletion and arithmetic.}
 Let \(S\subseteq V(G)\) have size divisible by an integer \(D>\Delta(G)\).
 Stationary deletion gives a law on independent subsets of \(S\) of size \(|S|/D\) with inclusion probability \(1/D\) at each vertex of \(S\).
+The same law satisfies \eqref{eq:tail} for positive scale, even for the event that the load is at least \(b\).
 Lean also proves the exclusion identity for two independent draws, the ten polynomial inequalities for integers \(d\ge2,\ P\ge16d\) and positivity of all 24 Laurent expressions for every real \(r\ge3\).
 
 \paragraph{Python checks.}
 For \(3\le r\le128\), \texttt{verify.py} checks \(r\sigma<\alpha/2\) and \(2r\alpha<1/4\) without counting them.
 The 8,127 reduced-clique tests count \((r,k)\) with \(2\le k\le r\) in this range.
-In \texttt{examples.py}, both graphs on \(\mathbb Z/512\mathbb Z\) consist of the pairs \(\{2i,2i+1\}\), \(0\le i<256\).
-Row \(x\) excludes only \(x+2\).
-The identity has 256 common edges and the unit shift has none.
-For any two perfect matchings, composing their mate maps with the placement gives a bijection, so the loss is at most one per row and column.
+The companion's \texttt{examples.py} tests 994 integral roots and perturbations on both sides.
+It also checks two packings on 16,640 vertices at product equality with the same prescribed image. Their loads are zero and twelve, with a strict bound of eight.
 
 \clearpage
 \appendix
